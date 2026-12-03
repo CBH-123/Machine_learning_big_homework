@@ -126,8 +126,10 @@ def rebuild(prices, end):
         utility = [s for s in utility_model.utility_decisions(rows, utility_first, last) if s['target_date'] >= str(first)]
         raw = backtest.consensus_decisions(weighted_forecasts(forecasts, 'buffer'), utility)
         records = panel(rows, phase, raw=raw)
-        for rec, fc in zip(records, forecasts, strict=True):
+        for rec, fc, util in zip(records, forecasts, utility, strict=True):
             rec['predicted_close'] = fc['predicted_close']
+            rec['predicted_return'] = fc['predicted_return']
+            rec['utility_score'] = util['utility_score']
         accumulated.extend(records)
     plans = plans_for(prices, accumulated, (BASE, PRIMARY))
     plans[BALANCED] = [{**r, 'strategy_weight': (r[BASE] + r['ridge']) / 2 if r['switched'] else r[BASE], 'ridge_allocation': 0.5 if r['switched'] else 0.0} for r in plans[PRIMARY]]
@@ -190,6 +192,7 @@ def panel(rows, phase, raw=None):
         elif gain < 0:
             ridge = 0.0
         records.append(dict(asof_date=day, target_date=target, fit_asof=max(r['fit_asof'], pred['fit_asof']), max_training_label_date=max(r['max_training_label_date'], pred['max_training_label_date']), both_100=float(vote(r['tcn_holds']) and vote(r['utility_holds'])), ridge=ridge, trend=float(rows[i]['close'] > fmean((b['close'] for b in rows[i - 199:i + 1]))), cash=0.0))
+        records[-1].update(tcn_holds=vote(r['tcn_holds']), utility_holds=vote(r['utility_holds']))
     return records
 
 def read_external():

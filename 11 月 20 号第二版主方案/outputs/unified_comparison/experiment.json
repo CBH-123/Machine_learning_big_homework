@@ -1,0 +1,93 @@
+{
+  "signal_source": "archived",
+  "runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "torch": "2.14.1+cu130"
+  },
+  "input_signals_sha256": "2c955f46c66105c472ce5eecac070a5e46bffd77eba41e2bbf27baf4b39a613f",
+  "source_sha256": {
+    "data/raw/SZ#399006.txt": "8fd58e19cc6abbb7e1bf64dfe317dd65ea1c1e37632d5ebe4e306ec475dab1b4",
+    "outputs/step16/external_prices.csv": "de34b741606076c1c1c62945dfb02804360bfe92222397ca86e71e1075e5111b",
+    "outputs/step17/new_session.csv": "96b3c9640ca9df900ca053a25bd8ac6e80721ac555a2e24595c5f045c23fdd1b",
+    "features.py": "97c192e812c16c0ced31bc4ebcaaace19833a5df25efee836fee1f8d6e192a01",
+    "tcn.py": "2e406af660beec6798cc466c302ff843a54f53c026f38f2a9a76bcf9c45eaab3",
+    "utility.py": "844ce33bbab84e0d57b25ebb116780afcfd5bab414d125514f47dc819ce11211",
+    "strategy.py": "2cee3d39b19a58c9309cb5c98a8eab9ce01288d8b6209b40b16dae685855dc6c",
+    "backtest.py": "f728957d339409c1f723440f6b3452f898ca6b39d6aa473b552f07f94fc7c31b",
+    "market_data.py": "706baefe31a6e7f9a16137427cd834d0dec5a9f77eb4ba6379432ded1ebd56cf"
+  },
+  "comparison_code_sha256": "c317df3f1e138aac50a00c2a3f4d1965e21ed43000d2abe8d127d115f55cb3bf",
+  "guard_code_sha256": "8a0c14d84471c3b14af45a774c2214945b16c213383d8105c4afa444d21db21f",
+  "periods": {
+    "early": [
+      "2018-01-01",
+      "2022-12-31"
+    ],
+    "development": [
+      "2023-01-01",
+      "2024-12-31"
+    ],
+    "check_2025": [
+      "2025-01-01",
+      "2025-10-09"
+    ],
+    "history": [
+      "2023-01-01",
+      "2025-10-09"
+    ],
+    "course": [
+      "2025-10-10",
+      "2026-10-23"
+    ],
+    "forward": [
+      "2026-10-28",
+      "2026-11-17"
+    ]
+  },
+  "strategies": [
+    "buy_hold_100",
+    "buy_hold_25",
+    "buy_hold_50",
+    "ma20",
+    "tcn_only",
+    "utility_only",
+    "dual_consensus",
+    "ridge_only",
+    "adaptive_no_guard",
+    "final_guard"
+  ],
+  "fixed_guard": "two_stage_midcap",
+  "capital": 100000.0,
+  "fee_rate_each_side": 0.0005,
+  "slippage_rate_each_side": 0.0,
+  "cost_scenarios": [
+    {
+      "fee": 0.0,
+      "slippage": 0.0
+    },
+    {
+      "fee": 0.0005,
+      "slippage": 0.0
+    },
+    {
+      "fee": 0.001,
+      "slippage": 0.0
+    },
+    {
+      "fee": 0.0005,
+      "slippage": 0.0005
+    },
+    {
+      "fee": 0.0005,
+      "slippage": 0.001
+    }
+  ],
+  "execution": "Previous-close signal, next open; T+1; rebalance only when target changes; final close liquidation.",
+  "accounts": "Each period starts in cash. Policy shadow accounts remain continuous from 2016. Yearly rows do not reset accounts.",
+  "low_exposure_baseline": "25%/50% initial target; hold shares and cash thereafter, allowing weight to drift. No ex-post exposure matching.",
+  "turnover": "Sum of buy and sell executed notionals divided by initial capital.",
+  "cost_control": "Freeze all model votes, switching and guard decisions at standard costs; vary execution costs only.",
+  "scope": "early, history, course, forward are separate accounts; development and check_2025 overlap history.",
+  "post_hoc": "All periods have already been viewed. These are diagnostic comparisons, not new blind tests; no strategy selection is performed."
+}

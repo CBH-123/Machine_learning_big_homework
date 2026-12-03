@@ -1,0 +1,20 @@
+{
+  "source_sha256": {
+    "data/raw/SZ#399006.txt": "8fd58e19cc6abbb7e1bf64dfe317dd65ea1c1e37632d5ebe4e306ec475dab1b4",
+    "outputs/step16/external_prices.csv": "de34b741606076c1c1c62945dfb02804360bfe92222397ca86e71e1075e5111b",
+    "outputs/step17/new_session.csv": "96b3c9640ca9df900ca053a25bd8ac6e80721ac555a2e24595c5f045c23fdd1b",
+    "features.py": "97c192e812c16c0ced31bc4ebcaaace19833a5df25efee836fee1f8d6e192a01",
+    "tcn.py": "2e406af660beec6798cc466c302ff843a54f53c026f38f2a9a76bcf9c45eaab3",
+    "utility.py": "844ce33bbab84e0d57b25ebb116780afcfd5bab414d125514f47dc819ce11211",
+    "strategy.py": "2cee3d39b19a58c9309cb5c98a8eab9ce01288d8b6209b40b16dae685855dc6c",
+    "backtest.py": "f728957d339409c1f723440f6b3452f898ca6b39d6aa473b552f07f94fc7c31b",
+    "market_data.py": "706baefe31a6e7f9a16137427cd834d0dec5a9f77eb4ba6379432ded1ebd56cf"
+  },
+  "signals_sha256": "2c955f46c66105c472ce5eecac070a5e46bffd77eba41e2bbf27baf4b39a613f",
+  "training_runtime": {
+    "python": "3.12.10",
+    "numpy": "2.5.3",
+    "torch": "2.14.1+cu130"
+  },
+  "hash_normalization": "CRLF to LF before SHA-256"
+}
