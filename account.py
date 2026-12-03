@@ -71,7 +71,9 @@ class LongOnlyT1Account:
         self.cash += price * units * (1 - self.fee_rate)
         self.last_action_date = on
 
-def simulate(rows, forecasts, capital=100_000, fee_rate=m.FEE_RATE):
+def simulate(rows, forecasts, capital=100_000, fee_rate=m.FEE_RATE, slippage_rate=0.0):
+    if not math.isfinite(slippage_rate) or not 0 <= slippage_rate < 1:
+        raise ValueError("滑点率应在 [0, 1) 内")
     weights = np.array([float(rec["strategy_weight"]) for rec in forecasts])
     if len(weights) != len(forecasts) or not np.isfinite(weights).all() or np.any(weights < 0) or np.any(weights > 1+1e-12):
         raise ValueError("目标仓位必须是0到1之间的有限数")
@@ -91,13 +93,16 @@ def simulate(rows, forecasts, capital=100_000, fee_rate=m.FEE_RATE):
             raise ValueError("交易信号不能使用当天完整行情")
         if f.get("max_training_label_date") and not f["max_training_label_date"] <= f["fit_asof"] <= f["asof_date"]:
             raise ValueError("训练答案越过了预测时点")
+        buy_price = price * (1 + slippage_rate)
+        sell_price = price * (1 - slippage_rate)
         difference = (account.cash+account.units*price)*float(weight)/price-account.units
         if i and weight == weights[i-1]:
             difference = 0
         elif difference > 0:
-            difference /= 1 + float(weight) * fee_rate
+            # 以未滑点的开盘点位估值，买入成本和费用却会压低实际资产。
+            difference = difference * price / (price * (1-weight) + weight * buy_price * (1+fee_rate))
         elif difference < 0:
-            difference /= 1 - float(weight) * fee_rate
+            difference = difference * price / (price * (1-weight) + weight * sell_price * (1-fee_rate))
 
         def record(side, q, p, clock, signal):
             trades.append({"date": str(on), "time": clock, "side": side, "units": q,
@@ -106,21 +111,22 @@ def simulate(rows, forecasts, capital=100_000, fee_rate=m.FEE_RATE):
 
         signal = f["asof_date"]
         if difference > 1e-8 and not terminal:
-            q = min(difference, account.cash/(price*(1+fee_rate)))
+            q = min(difference, account.cash/(buy_price*(1+fee_rate)))
             if q > 1e-8:
-                account.buy(on, price, q)
-                record("BUY", q, price, "09:30", signal)
+                account.buy(on, buy_price, q)
+                record("BUY", q, buy_price, "09:30", signal)
         elif difference < -1e-8:
             q = min(-difference, account.sellable(on))
             if q > 1e-8:
-                account.sell(on, price, q)
-                record("SELL", q, price, "09:30", signal)
+                account.sell(on, sell_price, q)
+                record("SELL", q, sell_price, "09:30", signal)
         open_equity = account.cash+account.units*price
         open_weight = account.units*price/open_equity
         if terminal and account.units > 1e-8:
             q = account.units
-            account.sell(on, row["close"], q)
-            record("SELL", q, row["close"], "15:00", "PRECOMMITTED_END")
+            liquidation_price = row["close"] * (1 - slippage_rate)
+            account.sell(on, liquidation_price, q)
+            record("SELL", q, liquidation_price, "15:00", "PRECOMMITTED_END")
         equity = account.cash+account.units*row["close"]
         peak = max(peak, equity)
         curve.append({"timestamp": f"{on} 15:00:00", "equity": equity,
@@ -132,7 +138,8 @@ def simulate(rows, forecasts, capital=100_000, fee_rate=m.FEE_RATE):
     daily = np.array([r["daily_return"] for r in curve[1:]])
     std = np.std(daily, ddof=1) if len(daily) > 1 else 0
     metrics = {"name": "breadth_half", "provenance": "causal", "trading_days": len(days),
-               "fee_rate_each_side": fee_rate, "final_equity": curve[-1]["equity"],
+               "fee_rate_each_side": fee_rate, "slippage_rate_each_side": slippage_rate,
+               "final_equity": curve[-1]["equity"],
                "total_return": curve[-1]["equity"]/capital-1,
                "annualized_return": (curve[-1]["equity"]/capital)**(252/len(days))-1,
                "max_drawdown": -min(r["drawdown"] for r in curve),
@@ -155,7 +162,8 @@ def verify_consensus_ledger(rows, decisions, run, liquidate_at_end=True):
     marks, trades, metrics = run["curve"], run["trades"], run["metrics"]
     check(decisions and len(marks) == len(decisions) + 1, "incorrect daily marks")
     fee_rate = metrics["fee_rate_each_side"]
-    check(0 <= fee_rate < 1, "invalid fee rate")
+    slippage_rate = metrics.get("slippage_rate_each_side", 0.0)
+    check(0 <= fee_rate < 1 and 0 <= slippage_rate < 1, "invalid fee or slippage rate")
     initial = marks[0]
     check(initial["timestamp"] == f'{decisions[0]["target_date"]} 09:29:00'
           and initial["cash"] > 0 and equal(initial["cash"], initial["equity"])
@@ -206,7 +214,8 @@ def verify_consensus_ledger(rows, decisions, run, liquidate_at_end=True):
             check(target != previous_target and fill["signal_asof"] == decision["asof_date"] < day
                   and (not final_day or fill["side"] == "SELL"),
                   f"{day}: opening order violates the decision clock or target rule")
-            apply_fill(fill, open_price)
+            execution_price = open_price * (1 + slippage_rate if fill["side"] == "BUY" else 1 - slippage_rate)
+            apply_fill(fill, execution_price)
         opening_weight = units * open_price / (cash + units * open_price)
         if target != previous_target and (not final_day or target <= opening_weight_before):
             check(equal(opening_weight, target), f"{day}: missed target on the transition")
@@ -218,7 +227,7 @@ def verify_consensus_ledger(rows, decisions, run, liquidate_at_end=True):
             fill = day_fills["15:00"]
             check(final_day and fill["side"] == "SELL" and equal(fill["units"], units)
                   and fill["signal_asof"] == "PRECOMMITTED_END", f"{day}: invalid liquidation")
-            apply_fill(fill, close_price)
+            apply_fill(fill, close_price * (1 - slippage_rate))
         check(not final_day or equal(units, 0), f"{day}: shares remain after final close")
         equity = cash + units * close_price
         peak = max(peak, equity)

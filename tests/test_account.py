@@ -111,6 +111,26 @@ class SimulationAndSignalClockTest(unittest.TestCase):
         self.assertEqual(second_day["target_weight"], 0.5)
         self.assertEqual(run["metrics"]["order_count"], 2)
 
+    def test_slippage_prices_and_consensus_ledger(self):
+        decisions = [
+            decision(D1, date(2025, 1, 3), 1.0),
+            decision(D2, D1, 0.0),
+        ]
+        baseline = simulate(self.rows, decisions, fee_rate=FEE_RATE, slippage_rate=0.0)
+        slipped = simulate(self.rows, decisions, fee_rate=FEE_RATE, slippage_rate=0.001)
+        verify_consensus_ledger(self.rows, decisions, slipped)
+
+        self.assertAlmostEqual(slipped["trades"][0]["price"], 10.0 * 1.001)
+        self.assertAlmostEqual(slipped["trades"][1]["price"], 12.0 * 0.999)
+        self.assertEqual(slipped["metrics"]["slippage_rate_each_side"], 0.001)
+        self.assertLess(slipped["metrics"]["final_equity"], baseline["metrics"]["final_equity"])
+        self.assertAlmostEqual(slipped["curve"][1]["open_weight_after_trade"], 1.0)
+
+    def test_invalid_slippage_is_rejected(self):
+        decisions = [decision(D1, date(2025, 1, 3), 0.0)]
+        with self.assertRaisesRegex(ValueError, "滑点率"):
+            simulate(self.rows[:1], decisions, slippage_rate=-0.001)
+
     def test_signal_asof_on_target_date_is_rejected(self):
         invalid = decision(D1, D1, 0.0)
 

@@ -82,7 +82,9 @@ def predict(model, window, mean, scale, device):
 
 
 def rolling(rows, first, last, device, epochs=EPOCHS, checkpoint=None, extra=None,
-            *, model_factory=TinyTCN, model_name=MODEL):
+            *, model_factory=TinyTCN, model_name=MODEL, target='close_close'):
+    if target not in ('close_close', 'open_open'):
+        raise ValueError(f'未知的预测标签：{target}')
     if checkpoint is not None and (model_factory is not TinyTCN or model_name != MODEL):
         raise ValueError("TCN checkpoints are only supported for the original model")
     x = m.build_features(rows)
@@ -93,14 +95,20 @@ def rolling(rows, first, last, device, epochs=EPOCHS, checkpoint=None, extra=Non
     windows = np.lib.stride_tricks.sliding_window_view(x, LOOKBACK, axis=0)
     shift = LOOKBACK - 1
     close = np.array([r['close'] for r in rows])
-    returns = close[1:] / close[:-1] - 1
+    open_ = np.array([r['open'] for r in rows])
+    if target == 'open_open':
+        returns = open_[2:] / open_[1:-1] - 1
+        label_offset = 2
+    else:
+        returns = close[1:] / close[:-1] - 1
+        label_offset = 1
     eligible_features = np.flatnonzero(np.isfinite(windows).all(axis=(1, 2))) + shift
     signals = [i for i in eligible_features if i + 1 < len(rows) and first <= rows[i + 1]['date'] <= last]
     forecasts, fits, loss_rows = [], [], []
     for offset, i in enumerate(signals):
         asof = rows[i]['date']
         if offset % m.REFIT_EVERY == 0:
-            train = eligible_features[eligible_features < i][-m.TRAIN_WINDOW:]
+            train = eligible_features[eligible_features + label_offset <= i][-m.TRAIN_WINDOW:]
             if len(train) != m.TRAIN_WINDOW:
                 raise ValueError(f'{asof} has only {len(train)} mature windows')
             started = perf_counter()
@@ -109,7 +117,7 @@ def rolling(rows, first, last, device, epochs=EPOCHS, checkpoint=None, extra=Non
             fit = {'model': model_name, 'fit_id': len(fits) + 1, 'fit_asof': str(asof), 'n_train': len(train),
                    'first_training_asof': str(rows[train[0]]['date']),
                    'last_training_asof': str(rows[train[-1]]['date']),
-                   'max_training_label_date': str(rows[train[-1] + 1]['date']),
+                   'max_training_label_date': str(rows[train[-1] + label_offset]['date']),
                    'seconds': perf_counter() - started, 'loss_first_epoch': losses[0], 'loss_last_epoch': losses[-1]}
             assert fit['last_training_asof'] < fit['max_training_label_date'] <= str(asof)
             fits.append(fit)
@@ -121,13 +129,18 @@ def rolling(rows, first, last, device, epochs=EPOCHS, checkpoint=None, extra=Non
                 torch.save({'model_state': {k: v.cpu() for k, v in model.state_dict().items()},
                             'mean': torch.tensor(mean), 'scale': torch.tensor(scale),
                             'fit_asof': str(asof), 'target_date': str(rows[i + 1]['date']),
+                            'prediction_target': target,
                             'feature_names': m.FEATURE_NAMES, 'lookback': LOOKBACK}, checkpoint)
         prediction = predict(model, windows[i - shift:i - shift + 1], mean, scale, device)
         if not np.isfinite(prediction):
             raise ValueError(f'Nonfinite prediction for {asof}')
         forecasts.append({'model': model_name, 'asof_date': str(asof), 'prediction_time': f'{asof} 15:00:00',
-                          'target_date': str(rows[i + 1]['date']), 'close_asof': float(close[i]),
-                          'predicted_return': prediction, 'predicted_close': float(close[i] * (1 + prediction)),
+                          'target_date': str(rows[i + 1]['date']), 'prediction_target': target,
+                          'close_asof': float(close[i]),
+                          'predicted_return': prediction,
+                          'predicted_close': None if target == 'open_open' else float(close[i] * (1 + prediction)),
+                          **({'label_end_date': str(rows[i + 2]['date']) if i + 2 < len(rows) else None}
+                             if target == 'open_open' else {}),
                           'annual_volatility_20': float(x[i, m.FEATURE_NAMES.index('volatility_20')] * np.sqrt(252)),
                           'ma_gap_20': float(x[i, m.FEATURE_NAMES.index('ma_gap_20')]),
                           **{k: fit[k] for k in ('fit_id', 'fit_asof', 'max_training_label_date')}})

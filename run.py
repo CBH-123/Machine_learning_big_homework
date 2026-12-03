@@ -55,6 +55,9 @@ def decide(rows, forecasts, scores, breadth):
         trigger = holding != utility and not trend and day is not None and average is not None and day >= .60 and average >= .50
         weight = float(holding) if holding == utility else .5 if trend or trigger else 0.
         decisions.append({"asof_date": asof, "target_date": target, "strategy_weight": weight,
+                          "prediction_target": pred.get("prediction_target", "close_close"),
+                          **({"label_end_date": pred["label_end_date"]}
+                             if pred.get("prediction_target") == "open_open" else {}),
                           "predicted_close": pred["predicted_close"], "predicted_return": pred["predicted_return"],
                           "tcn_holds": holding, "utility_score": score["utility_score"], "utility_holds": utility,
                           "ma20": ma20, "breadth": day, "breadth5": average, "breadth_trigger": trigger,
