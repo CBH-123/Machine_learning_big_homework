@@ -1,0 +1,87 @@
+{
+  "selected": "ridge_100_entry20",
+  "protocol": {
+    "models": {
+      "target": "open[t+2]/open[t+1]-1, features available at close[t]",
+      "train_window": 1260,
+      "refit_every": 20,
+      "ridge_alpha": {
+        "ridge_10": 10.0,
+        "ridge_100": 100.0,
+        "ridge_compact": 100.0
+      },
+      "compact_features": [
+        "return_1",
+        "return_5",
+        "return_20",
+        "ma_gap_60",
+        "volatility_20",
+        "candle_body",
+        "amount_ratio_20",
+        "price_position_20"
+      ],
+      "hgb": {
+        "max_iter": 80,
+        "learning_rate": 0.03,
+        "max_leaf_nodes": 7,
+        "min_samples_leaf": 60,
+        "l2_regularization": 10.0,
+        "early_stopping": false,
+        "random_state": 2026
+      },
+      "tcn": {
+        "seeds": [
+          2024,
+          2025,
+          2026
+        ],
+        "epochs": 12,
+        "lookback": 31,
+        "aggregation": "arithmetic mean of all three seeds; never select a best seed"
+      }
+    },
+    "entries": [
+      0.001,
+      0.002
+    ],
+    "exit": 0.0,
+    "relative_windows": [
+      252,
+      504
+    ],
+    "development_years": [
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "selection": "Highest median yearly Sharpe among >=3 profitable development years, worst yearly drawdown <=30%, mean yearly exposure 10%-90%. Tie: higher full development return, lower turnover. Incumbent wins score ties and remains fallback.",
+    "history_check": [
+      "2023-01-01",
+      "2025-10-09"
+    ],
+    "formal_evaluation": [
+      "2025-10-10",
+      "2026-10-23"
+    ],
+    "formal_refit": "Refit on first formal signal date, then every 20 trading sessions using mature labels only.",
+    "rolling_stability": "252-session independent accounts, stride 126; overlapping windows are not independent samples.",
+    "post_hoc": "All periods were previously viewed. These are retrospective research comparisons, not new blind tests. No formal-period model/threshold/seed selection."
+  },
+  "source_sha256": {
+    "predictors.py": "8d1ee3dcf3596296d2baa09d967f42c0bb910ba2b40d85e6936cfea5185f5c10",
+    "optimize.py": "90d55fc78feefcd4fddb8058ee11736aa1027025fea877647ba289dd88ed0336",
+    "features.py": "97c192e812c16c0ced31bc4ebcaaace19833a5df25efee836fee1f8d6e192a01",
+    "tcn.py": "2e406af660beec6798cc466c302ff843a54f53c026f38f2a9a76bcf9c45eaab3",
+    "strategy.py": "2cee3d39b19a58c9309cb5c98a8eab9ce01288d8b6209b40b16dae685855dc6c",
+    "utility.py": "844ce33bbab84e0d57b25ebb116780afcfd5bab414d125514f47dc819ce11211",
+    "backtest.py": "f728957d339409c1f723440f6b3452f898ca6b39d6aa473b552f07f94fc7c31b",
+    "run.py": "8a0c14d84471c3b14af45a774c2214945b16c213383d8105c4afa444d21db21f",
+    "data/raw/SZ#399006.txt": "8fd58e19cc6abbb7e1bf64dfe317dd65ea1c1e37632d5ebe4e306ec475dab1b4",
+    "outputs/unified_comparison/input_signals.csv": "2c955f46c66105c472ce5eecac070a5e46bffd77eba41e2bbf27baf4b39a613f"
+  },
+  "history_predictions_sha256": "005c0bfd444056f0abdfb9a5141eb32401bda8286e6a5dcf6e4801c07910b829",
+  "selection_end": "2022-12-31",
+  "evaluation_cutoff": "2025-10-09"
+}
