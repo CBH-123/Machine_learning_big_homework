@@ -1,0 +1,12 @@
+{
+  "price_candidate": "TCN_shrink25",
+  "ranking": "Lowest price RMSE on 2023 through 2025-10-09; fixed weights and same target dates.",
+  "first_course_fit": "2025-10-09",
+  "dates_checked": 920,
+  "always_up_direction_accuracy": {
+    "history": 0.4625748502994012,
+    "course": 0.4880952380952381
+  },
+  "price_calibration_changes_orders": false,
+  "scope": "Retrospective comparison; coursework results had already been examined during development."
+}

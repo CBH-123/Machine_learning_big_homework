@@ -1,0 +1,294 @@
+{
+  "champion": "cross_index_ridge",
+  "selection": "Minimum median relative return RMSE across 2023, 2024, and pre-cutoff 2025.",
+  "historical_ratios": {
+    "persistence": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "TCN": [
+      1.0232426131041557,
+      1.024712945060238,
+      0.9908187988392119
+    ],
+    "TCN_25": [
+      1.0030220140660653,
+      0.999385558538944,
+      0.9959954394000098
+    ],
+    "ridge_vol": [
+      1.002665632559083,
+      1.0031872736101033,
+      0.9978784691958579
+    ],
+    "huber_session": [
+      1.0033740207462813,
+      1.0253775393653817,
+      0.9938284184021954
+    ],
+    "ridge_recent": [
+      0.9989533871693891,
+      0.9904301248866394,
+      0.9983497152211326
+    ],
+    "shallow_boost": [
+      1.0048820649165557,
+      0.9924107189524082,
+      0.9997446646679264
+    ],
+    "cross_index_ridge": [
+      0.9937735632867538,
+      0.9934455662779487,
+      0.9938730414430784
+    ],
+    "cross_index_recent": [
+      0.9959391902060464,
+      0.988947150304543,
+      0.9962737027860201
+    ],
+    "session_TCN": [
+      1.0029653861618693,
+      1.0105154280317008,
+      0.994546635196623
+    ],
+    "ridge_TCN": [
+      1.0025846137663417,
+      1.000826030411506,
+      0.9965237160036721
+    ],
+    "TCN_vol_adaptive": [
+      1.0043841960686848,
+      0.9988384442969934,
+      0.9968957615444408
+    ],
+    "TCN_sign_calibration": [
+      1.0000318414152252,
+      0.9984700516926943,
+      1.0021588181246763
+    ],
+    "TCN_slope_calibration": [
+      1.005013809139755,
+      0.999693967147962,
+      0.9963953360809324
+    ],
+    "TCN_asymmetric_calibration": [
+      1.0047014032968504,
+      0.9993828198251349,
+      0.9975647229939143
+    ]
+  },
+  "course": {
+    "persistence": {
+      "n": 252,
+      "mae": 58.60087301587299,
+      "rmse": 77.28746428570601,
+      "point_wins": 0,
+      "point_losses": 0,
+      "ties": 252,
+      "direction": null,
+      "rmse_return": 0.021935667503200675
+    },
+    "TCN": {
+      "n": 252,
+      "mae": 58.164339257298735,
+      "rmse": 77.53224940837995,
+      "point_wins": 128,
+      "point_losses": 124,
+      "ties": 0,
+      "direction": 0.5317460317460317,
+      "rmse_return": 0.022054478981876888
+    },
+    "TCN_25": {
+      "n": 252,
+      "mae": 58.29612893946831,
+      "rmse": 77.17990208141508,
+      "point_wins": 131,
+      "point_losses": 121,
+      "ties": 0,
+      "direction": 0.5317460317460317,
+      "rmse_return": 0.021916173651266063
+    },
+    "cross_index_ridge": {
+      "n": 252,
+      "mae": 58.80053193773086,
+      "rmse": 77.8047381546039,
+      "point_wins": 122,
+      "point_losses": 130,
+      "ties": 0,
+      "direction": 0.4880952380952381,
+      "rmse_return": 0.022055928665322508
+    }
+  },
+  "rmse_diff_interval_vs_persistence": [
+    0.012426580950938163,
+    1.0297600784923184
+  ],
+  "rmse_diff_interval_vs_TCN25": [
+    0.035765686418539756,
+    1.2036551901267105
+  ],
+  "retained_point_diff_interval_vs_persistence": [
+    -0.437180977708369,
+    0.21620152375841895
+  ],
+  "error_diagnosis": {
+    "actual_return_sd": 0.02197285493357648,
+    "TCN_return_sd": 0.003332170563515768,
+    "return_correlation": 0.04819697101274598,
+    "mean_return_bias": 0.0012165464226503375,
+    "largest_26_share_baseline_squared_error": 0.5248416272025155,
+    "next_gap_rms_points": 39.20717985247252,
+    "next_intraday_rms_points": 66.12173521511018
+  },
+  "interval_predictions": {
+    "nominal_coverage": 0.9,
+    "selection": "Lowest historical interval score; 252 past returns at each signal.",
+    "chosen": "volatility_adjusted",
+    "history": {
+      "fixed_relative": {
+        "coverage": 0.8922155688622755,
+        "avg_width_points": 104.63144868268078,
+        "interval_score": 176.99089086568986
+      },
+      "volatility_adjusted": {
+        "coverage": 0.8847305389221557,
+        "avg_width_points": 114.58901607023363,
+        "interval_score": 172.31575557171533
+      }
+    },
+    "course": {
+      "fixed_relative": {
+        "coverage": 0.8571428571428571,
+        "avg_width_points": 204.49268286477943,
+        "interval_score": 330.267116976407
+      },
+      "volatility_adjusted": {
+        "coverage": 0.9047619047619048,
+        "avg_width_points": 258.88382002332384,
+        "interval_score": 308.7016910431724
+      }
+    }
+  },
+  "prefix_check_through": "2026-03-31",
+  "trade_replacement": {
+    "TCN": {
+      "name": "TCN",
+      "provenance": "causal",
+      "trading_days": 252,
+      "fee_rate_each_side": 0.0005,
+      "final_equity": 140684.4112710943,
+      "total_return": 0.4068441127109428,
+      "annualized_return": 0.4068441127109428,
+      "max_drawdown": 0.06775887838047012,
+      "sharpe_rf_zero": 2.021846360525406,
+      "average_open_weight": 0.25793650793650796,
+      "average_close_weight": 0.25793650793650796,
+      "order_count": 82,
+      "fees_paid": 4955.9421154794945,
+      "slippage_rate_each_side": 0.0,
+      "longest_flat_full_sessions": 30
+    },
+    "TCN_25": {
+      "name": "TCN_25",
+      "provenance": "causal",
+      "trading_days": 252,
+      "fee_rate_each_side": 0.0005,
+      "final_equity": 120661.02005705096,
+      "total_return": 0.20661020057050972,
+      "annualized_return": 0.20661020057050972,
+      "max_drawdown": 0.043428616916215024,
+      "sharpe_rf_zero": 1.4706099091304712,
+      "average_open_weight": 0.09523809523809523,
+      "average_close_weight": 0.09523809523809523,
+      "order_count": 28,
+      "fees_paid": 1575.7883053466744,
+      "slippage_rate_each_side": 0.0,
+      "longest_flat_full_sessions": 95
+    },
+    "cross_index_ridge": {
+      "name": "cross_index_ridge",
+      "provenance": "causal",
+      "trading_days": 252,
+      "fee_rate_each_side": 0.0005,
+      "final_equity": 113191.20551384789,
+      "total_return": 0.13191205513847892,
+      "annualized_return": 0.13191205513847892,
+      "max_drawdown": 0.14832376103330513,
+      "sharpe_rf_zero": 0.6953137400572443,
+      "average_open_weight": 0.3253968253968254,
+      "average_close_weight": 0.3253968253968254,
+      "order_count": 58,
+      "fees_paid": 3170.5432762924816,
+      "slippage_rate_each_side": 0.0,
+      "longest_flat_full_sessions": 41
+    }
+  },
+  "expected_vol_diagnostics": {
+    "course_low_expected_vol": {
+      "persistence": {
+        "n": 16,
+        "mae": 38.504374999999925,
+        "rmse": 45.412982931646276,
+        "point_wins": 0,
+        "point_losses": 0,
+        "ties": 16,
+        "direction": null,
+        "rmse_return": 0.01378321915351119
+      },
+      "TCN": {
+        "n": 16,
+        "mae": 37.05888408471856,
+        "rmse": 43.74004375505759,
+        "point_wins": 9,
+        "point_losses": 7,
+        "ties": 0,
+        "direction": 0.5625,
+        "rmse_return": 0.013251167806780425
+      },
+      "cross_index_ridge": {
+        "n": 16,
+        "mae": 38.26222812978642,
+        "rmse": 45.81222345862484,
+        "point_wins": 9,
+        "point_losses": 7,
+        "ties": 0,
+        "direction": 0.5625,
+        "rmse_return": 0.013901075015983361
+      }
+    },
+    "course_high_expected_vol": {
+      "persistence": {
+        "n": 236,
+        "mae": 59.963347457627094,
+        "rmse": 78.9842108739011,
+        "point_wins": 0,
+        "point_losses": 0,
+        "ties": 236,
+        "direction": null,
+        "rmse_return": 0.022381144657325817
+      },
+      "TCN": {
+        "n": 236,
+        "mae": 59.59521757408383,
+        "rmse": 79.30374617474838,
+        "point_wins": 119,
+        "point_losses": 117,
+        "ties": 0,
+        "direction": 0.5296610169491526,
+        "rmse_return": 0.022527132012660923
+      },
+      "cross_index_ridge": {
+        "n": 236,
+        "mae": 60.19295931454065,
+        "rmse": 79.50912209933557,
+        "point_wins": 113,
+        "point_losses": 123,
+        "ties": 0,
+        "direction": 0.4830508474576271,
+        "rmse_return": 0.02250207966993616
+      }
+    }
+  },
+  "interpretation": "Historical model selection and retrospective scoring on previously examined coursework data; trading replacement is a diagnostic with routing fixed to the course double-vote path."
+}

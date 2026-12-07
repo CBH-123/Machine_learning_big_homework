@@ -1,0 +1,66 @@
+{
+  "price": {
+    "n": 252,
+    "baseline_rmse": 77.28746428570601,
+    "calibrated_rmse": 77.1799020814151,
+    "rmse_difference": -0.10756220429091456,
+    "bootstrap_95_percentile_interval": [
+      -0.4371809777083548,
+      0.21620152375843352
+    ],
+    "seed": 2026,
+    "block_days": 10,
+    "draws": 4000
+  },
+  "formal": {
+    "n_signals": 252,
+    "first_fit": "2025-10-09",
+    "first_label": "2025-10-09",
+    "n_open_fills": 82,
+    "peak": {
+      "timestamp": "2026-07-21 15:00:00",
+      "equity": "139250.76527370102",
+      "cash": "2.9103830456733704e-11",
+      "units": "37.77859431132131",
+      "target_weight": "1.0",
+      "open_weight_after_trade": "0.9999999999999998",
+      "close_weight": "0.9999999999999998",
+      "daily_return": "0.07053817780488525",
+      "drawdown": "0.0"
+    },
+    "trough": {
+      "timestamp": "2026-08-03 15:00:00",
+      "equity": "129815.28960513292",
+      "cash": "0.0",
+      "units": "39.307592498261315",
+      "target_weight": "1.0",
+      "open_weight_after_trade": "1.0",
+      "close_weight": "1.0",
+      "daily_return": "-0.012383521333987124",
+      "drawdown": "-0.06775887838047012"
+    },
+    "recovered": {
+      "timestamp": "2026-09-07 15:00:00",
+      "equity": "141896.25047713422",
+      "cash": "0.0",
+      "units": "41.75040029574253",
+      "target_weight": "1.0",
+      "open_weight_after_trade": "1.0",
+      "close_weight": "1.0",
+      "daily_return": "0.021212447389499012",
+      "drawdown": "0.0"
+    },
+    "conditional_next_open_return": {
+      "cash": {
+        "n": 186,
+        "mean": -0.003118868980361862,
+        "positive": 0.4731182795698925
+      },
+      "both_hold": {
+        "n": 65,
+        "mean": 0.0060739733967175155,
+        "positive": 0.6
+      }
+    }
+  }
+}
