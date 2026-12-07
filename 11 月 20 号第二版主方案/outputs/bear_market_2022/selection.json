@@ -1,0 +1,11 @@
+{
+  "rule": [
+    "momentum",
+    252,
+    10,
+    0.0,
+    "daily"
+  ],
+  "ranking": "2018–2021 net return minus maximum drawdown",
+  "interpretation": "Retrospective study, 2022 already observed. The selection score excludes 2022."
+}
