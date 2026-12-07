@@ -20,14 +20,15 @@ import hashlib
 from datetime import date
 
 from dataclasses import dataclass
+from settings import MARKET, PROJECT_ROOT
 
-ROOT = Path(__file__).resolve().parent / '.'
+ROOT = PROJECT_ROOT
 
-START = dates_module.date(2025, 10, 10)
+START = MARKET.start
 
 FIELDS = ('date', 'open', 'high', 'low', 'close', 'volume', 'amount')
 
-END = dates_module.date(2026, 10, 23)
+END = MARKET.end
 
 def write_csv(path: Path, rows: list[dict], fields=None):
     path.parent.mkdir(parents=True, exist_ok=True)

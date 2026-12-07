@@ -7,19 +7,23 @@ import numpy as np
 from scipy.special import expit
 
 from scipy.optimize import minimize
+from settings import TRADING, UTILITY
 
 FEATURES = ('return_1', 'return_5', 'return_20', 'ma_gap_60', 'volatility_20', 'candle_body', 'amount_ratio_20', 'price_position_20')
 
-CUTOFF = 0.5
+CUTOFF = UTILITY.cutoff
 
-TURNOVER_SMOOTHING = 0.02
+TURNOVER_SMOOTHING = UTILITY.turnover_smoothing
 
-FEE = 0.0005
+FEE = TRADING.fee_rate
 
-L2 = 0.0001
+L2 = UTILITY.l2
 
-def utility_decisions(rows, first, last):
+def utility_decisions(rows, first, last, *, refit_every=None):
     """Produce one binary decision for each target session in the inclusive date range."""
+    interval = features.REFIT_EVERY if refit_every is None else refit_every
+    if not isinstance(interval, int) or interval <= 0:
+        raise ValueError('重训间隔必须为正整数')
     dates = [str(r['date']) for r in rows]
     if len(dates) != len(set(dates)) or dates != sorted(dates):
         raise ValueError('Expected strictly ordered trading sessions')
@@ -32,7 +36,7 @@ def utility_decisions(rows, first, last):
     decisions = []
     for offset, target in enumerate(target_indices):
         signal = target - 1
-        if offset % features.REFIT_EVERY == 0:
+        if offset % interval == 0:
             train_end = signal - 1
             train_start = train_end - features.TRAIN_WINDOW
             if train_start < 0 or not np.isfinite(x[train_start:train_end]).all():

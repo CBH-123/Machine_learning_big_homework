@@ -46,9 +46,9 @@ class ComparisonTest(unittest.TestCase):
                          [float(r["utility_holds"]) for r in records])
         periods = {"synthetic": (records[0]["target_date"], records[-1]["target_date"])}
         metrics, costs, yearly, runs = compare.evaluate(rows, plans, periods)
-        self.assertEqual(len(metrics), 10)
-        self.assertEqual(len(costs), 50)
-        self.assertEqual(len(yearly), 10)
+        self.assertEqual(len(metrics), 11)
+        self.assertEqual(len(costs), 55)
+        self.assertEqual(len(yearly), 11)
         for rec in metrics:
             self.assertEqual(rec["trading_days"], len(records))
             self.assertEqual(rec["initial_equity"], 100000)

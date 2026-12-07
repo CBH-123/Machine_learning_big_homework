@@ -13,6 +13,7 @@
     "average_close_weight": 0.39237059807729774,
     "order_count": 110,
     "fees_paid": 5107.187244858659,
+    "slippage_rate_each_side": 0.0,
     "longest_flat_full_sessions": 9,
     "guarded_sessions": 0,
     "ridge_mode_sessions": 242,
@@ -35,6 +36,7 @@
     "average_close_weight": 0.4002408378319142,
     "order_count": 114,
     "fees_paid": 5420.903183600895,
+    "slippage_rate_each_side": 0.0,
     "longest_flat_full_sessions": 9,
     "guarded_sessions": 0,
     "ridge_mode_sessions": 242,
@@ -69,6 +71,7 @@
     "average_close_weight": 0.9958677685950412,
     "order_count": 2,
     "fees_paid": 85.00347915124999,
+    "slippage_rate_each_side": 0.0,
     "longest_flat_full_sessions": 0,
     "guarded_sessions": 0,
     "ridge_mode_sessions": 0

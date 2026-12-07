@@ -6,14 +6,15 @@ import datetime
 
 
 import numpy as np
+from settings import MARKET, TRADING
 
-FEE_RATE = 0.0005
+FEE_RATE = TRADING.fee_rate
 
-VALID_START = dates_module.date(2023, 1, 1)
+VALID_START = MARKET.validation_start
 
-REFIT_EVERY = 20
+REFIT_EVERY = MARKET.refit_every
 
-TRAIN_WINDOW = 1260
+TRAIN_WINDOW = MARKET.train_window
 
 FEATURE_NAMES = ['return_1', 'return_2', 'return_5', 'return_10', 'return_20', 'lag_return_1', 'lag_return_2', 'lag_return_3', 'ma_gap_5', 'ma_gap_10', 'ma_gap_20', 'ma_gap_60', 'volatility_5', 'volatility_10', 'volatility_20', 'candle_body', 'candle_range', 'upper_shadow', 'lower_shadow', 'volume_ratio_5', 'volume_ratio_20', 'log_volume_change', 'amount_ratio_20', 'log_amount_change', 'price_position_20']
 

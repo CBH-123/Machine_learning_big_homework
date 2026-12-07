@@ -38,6 +38,7 @@ PROTOCOL = {
 def fingerprint():
     files = ("predictors.py", "optimize.py", "features.py", "tcn.py", "strategy.py",
              "utility.py", "backtest.py", "run.py", "data/raw/SZ#399006.txt",
+             "settings.py", "compare.py", "risk.py",
              "outputs/unified_comparison/input_signals.csv")
     return {name: compare.file_hash(market_data.ROOT / name) for name in files}
 

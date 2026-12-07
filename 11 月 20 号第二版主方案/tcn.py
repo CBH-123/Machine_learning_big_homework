@@ -20,26 +20,27 @@ from time import perf_counter
 from torch import nn
 
 import torch.nn.functional as F
+from settings import TCN as TCN_CONFIG
 
 MODEL = 'tiny_tcn'
 
-EPOCHS = 12
+EPOCHS = TCN_CONFIG.epochs
 
-LOOKBACK = 31
+LOOKBACK = TCN_CONFIG.lookback
 
-CHANNELS = 8
+CHANNELS = TCN_CONFIG.channels
 
-DILATIONS = (1, 2, 4, 8)
+DILATIONS = TCN_CONFIG.dilations
 
-SEED = 2026
+SEED = TCN_CONFIG.seed
 
-LR = 0.001
+LR = TCN_CONFIG.learning_rate
 
-WEIGHT_DECAY = 0.01
+WEIGHT_DECAY = TCN_CONFIG.weight_decay
 
-BATCH = 128
+BATCH = TCN_CONFIG.batch
 
-DROPOUT = 0.05
+DROPOUT = TCN_CONFIG.dropout
 
 class TinyTCN(nn.Module):
 
@@ -76,7 +77,10 @@ class CausalBlock(nn.Module):
 def write_json(path, data):
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False), encoding='utf-8')
 
-def rolling(rows, first, last, device, epochs=EPOCHS, checkpoint=None, extra=None, *, model_factory=TinyTCN, model_name=MODEL):
+def rolling(rows, first, last, device, epochs=EPOCHS, checkpoint=None, extra=None, *, model_factory=TinyTCN, model_name=MODEL, refit_every=None):
+    interval = features.REFIT_EVERY if refit_every is None else refit_every
+    if not isinstance(interval, int) or interval <= 0:
+        raise ValueError('重训间隔必须为正整数')
     if checkpoint is not None and (model_factory is not TinyTCN or model_name != MODEL):
         raise ValueError('TCN checkpoints are only supported for the original model')
     x = features.build_features(rows)
@@ -93,7 +97,7 @@ def rolling(rows, first, last, device, epochs=EPOCHS, checkpoint=None, extra=Non
     forecasts, fits, loss_rows = ([], [], [])
     for offset, i in enumerate(signals):
         asof = rows[i]['date']
-        if offset % features.REFIT_EVERY == 0:
+        if offset % interval == 0:
             train = eligible_features[eligible_features < i][-features.TRAIN_WINDOW:]
             if len(train) != features.TRAIN_WINDOW:
                 raise ValueError(f'{asof} has only {len(train)} mature windows')

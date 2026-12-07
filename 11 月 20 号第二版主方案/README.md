@@ -54,6 +54,9 @@ python run.py --retrain
 
 | 文件 | 职责 |
 |---|---|
+| [settings.py](settings.py) | 共享日期、训练节奏、TCN、效用模型、交易成本、熊市与预测校准参数 |
+| [risk.py](risk.py) | 供独立入口和统一对照共用的熊市过滤规则 |
+| [experiments/](experiments/README.md) | 历史冻结、熊市筛选与收盘预测研究的源码和运行入口 |
 | [predictors.py](predictors.py) | 开盘收益目标的 Ridge、梯度提升树和三种子 TCN 平均预测 |
 | [optimize.py](optimize.py) | 开发年度选择、历史检查、滚动稳定性与冻结后的考核期评价 |
 | [compare.py](compare.py) | 同口径比较基准、单模型、动态切换与最终保护，输出仓位、成本与回撤指标 |
@@ -76,7 +79,7 @@ python compare.py --retrain
 python -m unittest discover -s tests -v
 ```
 
-10 种固定方案共用原始行情、各模型既定的滚动训练结果和同一执行引擎。模型继续使用原方案的特征、标签与重训节奏，不根据对照表挑参数。所有方案均从 10 万元现金开始，只做多、T+1；前一收盘信号在下一开盘执行，最后一天禁增仓、收盘清算。目标仓位不变时不调仓，实际仓位可漂移。
+11 种固定方案共用原始行情、各模型既定的滚动训练结果和同一执行引擎。模型继续使用原方案的特征、标签与重训节奏，不根据对照表挑参数。所有方案均从 10 万元现金开始，只做多、T+1；前一收盘信号在下一开盘执行，最后一天禁增仓、收盘清算。目标仓位不变时不调仓，实际仓位可漂移。
 
 | 名称 | 规则与用途 |
 |---|---|
@@ -89,20 +92,43 @@ python -m unittest discover -s tests -v
 | `ridge_only` | 原 Ridge 的 0% / 95% 仓位规则 |
 | `adaptive_no_guard` | 原两年证据月度切换，关闭回撤保护 |
 | `final_guard` | 固定既有 `two_stage_midcap` 参数，保留分档保护与限仓 |
+| `bear_upgrade` | 在 `final_guard` 上追加已归档的熊市波动过滤，其他规则相同 |
 
 输出位于 `outputs/unified_comparison/`：
 
-- [comparison.csv](outputs/unified_comparison/comparison.csv)：每种方案、每个区间的收益、回撤、年化波动、平均开盘和收盘仓位、空仓天数、最长连续完整空仓、成交笔数、费用及换手。回撤按收盘计算；`gross_turnover_over_initial_capital` 为双边累计成交额除以初始资金。
+- [comparison.csv](outputs/unified_comparison/comparison.csv)：11 种方案 × 8 个区间，共 88 行。含收益、回撤、年化波动、平均开盘和收盘仓位、空仓天数、成交笔数、费用、换手、熊市过滤触发及实际改仓天数，以及相对 100% / 25% / 50% 买入持有的收益差。回撤按收盘计算；`gross_turnover_over_initial_capital` 为双边累计成交额除以初始资金。
 - [cost_sensitivity.csv](outputs/unified_comparison/cost_sensitivity.csv)：零费用、标准费用、双倍费用，以及标准费用加单边 0.05% / 0.10% 滑点。各场景固定模型投票、切换和保护序列，只改变成交成本；默认主表不加滑点。
 - [yearly.csv](outputs/unified_comparison/yearly.csv)：从各区间同一连续账户拆出的分年度复合收益，不在每年重新建仓。
 - [comparison.png](outputs/unified_comparison/comparison.png)：2018–2022、2023 至训练截止日、作业考核期的净值与回撤对照。
+- [bear_market_comparison.png](outputs/unified_comparison/bear_market_comparison.png)：单列 2018、2022 年的净值与回撤。原六区间加两个年度，共 440 行成本场景。
 - [input_signals.csv](outputs/unified_comparison/input_signals.csv) 和 [input_manifest.json](outputs/unified_comparison/input_manifest.json)：重训生成的单模型投票、预测、切换状态与来源校验。文本换行统一成 LF 后计算 SHA-256，避免 Git 跨平台换行转换误报；输入或模型代码不一致时要求重训。
 - `ledgers/`：每个方案、每段区间的逐日账户与成交 CSV，运行时重建，不纳入 Git。所有成本场景均经过独立账本核对。
 - [experiment.json](outputs/unified_comparison/experiment.json)：固定方案、区间、成本假设、代码与输入校验，以及运行环境。
 
-`early`、`history`、`course`、`forward` 分别从现金启动评估账户；用于切换和保护的影子账户从 2016 年连续运行。`development` 和 `check_2025` 是 `history` 的子区间，不能当作额外独立样本。`forward` 是已经查看过的考核后 15 个交易日，也不构成新的盲测。
+八个区间分别从现金启动评估账户；用于切换和保护的影子账户从 2016 年连续运行。`development` 和 `check_2025` 是 `history` 的子区间，2018、2022 是 `early` 的子区间，不能当作额外独立样本。`forward` 是已经查看过的考核后 15 个交易日，也不构成新的盲测。
 
 考核期最终方案与简单双模型的收益和回撤相同，平均开盘仓位为 25.79%；初始 25% 买入持有的平均仓位为 26.05%，收益 −4.25%、回撤 12.76%。这提供了低仓位对照，尚不能据此证明未来择时能力。历史区间保护改善了无保护的切换方案，但同期简单双模型仍有更低回撤。完整比较保留所有方案，没有依据已查看区间重新选择主策略。
+
+### 熊市过滤的统一结果
+
+沿用已归档阈值：仅在 Ridge 接管且原回撤保护未启用时，若信号日收盘较 252 个交易日前下跌超过 5%、不高于 10 日均线，且最近 20 日日收益的样本标准差年化后超过 20%，下一开盘目标仓位归零。历史不足 252 日时不启用。规则与独立 `run_bear_upgrade.py` 共用 [risk.py](risk.py)，参数来自 [settings.py](settings.py)。
+
+| 区间 | 原方案收益 / 回撤 | 熊市版收益 / 回撤 | 初始 25% 持有收益 / 回撤 |
+|---|---:|---:|---:|
+| 2018 | −0.74% / 15.99% | +2.82% / 8.59% | −7.25% / 9.69% |
+| 2022 | −2.07% / 16.23% | +3.76% / 7.32% | −7.50% / 8.95% |
+| 2023 至训练截止日 | +51.47% / 21.73% | +69.04% / 16.94% | +9.82% / 11.25% |
+| 考核期 | +40.68% / 6.78% | +40.68% / 6.78% | −4.25% / 12.76% |
+
+熊市版在 2018、2022 年实际改变仓位 57、54 天，平均开盘仓位为 21.51%、18.84%；25% 持有基准为 23.00%、20.40%，仅提供低仓位参照，仓位并非精确匹配。考核期未改变仓位，逐日账户和成交与原方案完全一致。
+
+成本压力下，熊市版在 2018、2022 年双倍手续费的收益降至 +1.08%、+0.46%；标准费用再加单边 0.10% 滑点则降至 −0.63%、−2.73%。改善仍依赖成本假设，规则也在已查看的历史上形成，不能据此认定稳定外推。原主方案继续保留。年度冻结结果由 `python -m experiments bear_frozen` 复现，不混入本表的滚动训练比较。
+
+### 实验源码与配置
+
+原先位于 `outputs/` 的 8 个实验脚本已迁入 [experiments/](experiments/README.md)，结果文件保留原路径；旧脚本路径作为兼容命令入口。推荐使用 `python -m experiments --list` 查看入口，例如 `python -m experiments bear_frozen`。共享参数集中于 `settings.py`，各研究的候选网格留在相应实验模块。冻结年度通过显式 `first`、`refit_every` 参数运行，避免临时改写全局训练节奏。
+
+整理后已从原始行情重训统一输入并核对旧结果。修改共享训练配置后应重新运行 `compare.py --retrain`；模型优化研究还需依次运行 `optimize.py --stage select`、`optimize.py --stage evaluate`，刷新带源码校验的冻结记录。
 
 ## 模型优化研究
 

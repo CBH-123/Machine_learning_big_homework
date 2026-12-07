@@ -1,34 +1,17 @@
 """Evaluate the second-version bear-market filter and replay its trading ledger."""
 import argparse
-import statistics
 from pathlib import Path
+from risk import bear_filter
+from settings import MARKET, TRADING
 
 from run import ROOT, PERIODS, PRIMARY, archive_signals, engine, extension, ledger
 from run import m, market_data, policies, rebuild, tcn, threadpool_limits, verify_consensus_ledger
 
 
-def bear_filter(rows, orders):
-    """Pause new and existing Ridge exposure during a volatile annual downtrend."""
-    close = [bar["close"] for bar in rows]
-    positions = {str(bar["date"]):i for i,bar in enumerate(rows)}
-    day_returns = [0.] + [b/a-1 for a,b in zip(close,close[1:])]
-    signals = []
-    for order in orders:
-        i = positions[order["asof_date"]]
-        weak = False
-        if order["switched"] and not order["guard_active"] and i >= 252:
-            weak = (close[i] < .95*close[i-252]
-                    and close[i] <= statistics.fmean(close[i-9:i+1])
-                    and statistics.stdev(day_returns[i-19:i+1]) * (252**.5) > .20)
-        signals.append({**order,"strategy_weight":0. if weak else order["strategy_weight"],
-                        "bear_filter_active":weak})
-    return signals
-
-
 def compare_bear_upgrade(rows, records, out, *, retrain):
-    before = policies(rows,records,("two_stage_midcap",))["two_stage_midcap"]
+    before = policies(rows,records,(TRADING.final_guard,))[TRADING.final_guard]
     after = bear_filter(rows,before)
-    cutoff = "2025-10-09"
+    cutoff = MARKET.training_cutoff.isoformat()
     prefix_orders = [r for r in before if r["target_date"]<=cutoff]
     prefix_prices = [r for r in rows if str(r["date"])<=cutoff]
     assert bear_filter(prefix_prices,prefix_orders) == [r for r in after if r["target_date"]<=cutoff]

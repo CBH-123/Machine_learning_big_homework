@@ -21,17 +21,18 @@ import strategy
 import tcn
 from run import policies
 from threadpoolctl import threadpool_limits
+from risk import bear_filter
+from settings import COMPARISON_PERIODS, TRADING, snapshot
 
 OUT = strategy.ROOT / "unified_comparison"
-FINAL_RULE = "two_stage_midcap"
-CAPITAL = 100_000.0
+FINAL_RULE = TRADING.final_guard
+CAPITAL = TRADING.capital
 NAMES = ("buy_hold_100", "buy_hold_25", "buy_hold_50", "ma20", "tcn_only",
-         "utility_only", "dual_consensus", "ridge_only", "adaptive_no_guard", "final_guard")
-COSTS = ((0.0, 0.0), (features.FEE_RATE, 0.0), (0.001, 0.0),
-         (features.FEE_RATE, 0.0005), (features.FEE_RATE, 0.001))
+         "utility_only", "dual_consensus", "ridge_only", "adaptive_no_guard", "final_guard", "bear_upgrade")
+COSTS = TRADING.cost_scenarios
 CACHE_SOURCES = ("data/raw/SZ#399006.txt", "outputs/step16/external_prices.csv",
                  "outputs/step17/new_session.csv", "features.py", "tcn.py", "utility.py",
-                 "strategy.py", "backtest.py", "market_data.py")
+                 "strategy.py", "backtest.py", "market_data.py", "settings.py")
 BOOL_FIELDS = ("tcn_holds", "utility_holds", "switched")
 FLOAT_FIELDS = ("both_100", "ridge", "trend", "cash", "predicted_close", "predicted_return",
                 "utility_score", "strategy_weight", "profit_score", "ridge_allocation")
@@ -73,8 +74,9 @@ def comparison_plans(rows, records):
             raise ValueError("双模型仓位与独立投票不一致")
     adaptive = strategy.plans_for(rows, records, (strategy.PRIMARY,))[strategy.PRIMARY]
     protected = policies(rows, adaptive, (FINAL_RULE,))[FINAL_RULE]
+    upgraded = bear_filter(rows, protected)
     plans = {name: [] for name in NAMES}
-    for rec, guarded in zip(adaptive, protected, strict=True):
+    for rec, guarded, filtered in zip(adaptive, protected, upgraded, strict=True):
         i = index[rec["asof_date"]]
         weights = {
             "buy_hold_100": 1.0, "buy_hold_25": 0.25, "buy_hold_50": 0.5,
@@ -82,10 +84,13 @@ def comparison_plans(rows, records):
             "tcn_only": float(rec["tcn_holds"]), "utility_only": float(rec["utility_holds"]),
             "dual_consensus": float(rec[strategy.BASE]), "ridge_only": rec["ridge"],
             "adaptive_no_guard": rec["strategy_weight"], "final_guard": guarded["strategy_weight"],
+            "bear_upgrade": filtered["strategy_weight"],
         }
         for name, weight in weights.items():
             plans[name].append({**rec, "strategy_weight": weight,
-                                "guard_active": bool(guarded["guard_active"]) if name == "final_guard" else False})
+                                "guard_active": bool(guarded["guard_active"]) if name in ("final_guard", "bear_upgrade") else False,
+                                "bear_filter_active": bool(filtered["bear_filter_active"]) if name == "bear_upgrade" else False,
+                                "bear_base_weight": guarded["strategy_weight"]})
     return plans
 
 
@@ -109,13 +114,16 @@ def summarize(phase, name, orders, result):
         "flat_full_sessions": sum(flat),
         "longest_flat_full_sessions": max((sum(1 for _ in days) for empty, days in groupby(flat) if empty), default=0),
         "gross_turnover_over_initial_capital": math.fsum(t["units"] * t["price"] for t in fills) / CAPITAL,
-        "fallback_days": sum(r["switched"] for r in orders) if name in ("adaptive_no_guard", "final_guard") else 0,
+        "fallback_days": sum(r["switched"] for r in orders) if name in ("adaptive_no_guard", "final_guard", "bear_upgrade") else 0,
         "guard_active_days": sum(r["guard_active"] for r in orders),
+        "bear_filter_active_days": sum(r.get("bear_filter_active", False) for r in orders),
+        "bear_weight_changed_days": sum(r.get("bear_filter_active", False) and
+                                         abs(r["strategy_weight"]-r["bear_base_weight"]) > 1e-12 for r in orders),
     }
 
 
 def evaluate(rows, plans, periods=None):
-    periods = strategy.PERIODS if periods is None else periods
+    periods = COMPARISON_PERIODS if periods is None else periods
     comparison, costs, yearly, runs = [], [], [], {}
     for phase, (first, last) in periods.items():
         group = []
@@ -141,8 +149,11 @@ def evaluate(rows, plans, periods=None):
                     phase_rows, name, orders, fee, slippage)
                 costs.append({"phase": phase, **scenario["metrics"]})
         buy_hold = next(r["total_return"] for r in group if r["name"] == "buy_hold_100")
+        low_hold = {r["name"]: r["total_return"] for r in group}
         for rec in group:
             rec["excess_return_vs_buy_hold"] = rec["total_return"] - buy_hold
+            rec["excess_return_vs_buy_hold_25"] = rec["total_return"] - low_hold["buy_hold_25"]
+            rec["excess_return_vs_buy_hold_50"] = rec["total_return"] - low_hold["buy_hold_50"]
         comparison.extend(group)
     return comparison, costs, yearly, runs
 
@@ -151,14 +162,19 @@ def verify_reference(comparison):
     """保持既有主方案的所有区间结果，新增实验不回头挑选或替换策略。"""
     reference = {r["phase"]: r for r in strategy.read(strategy.ROOT / "step43_drawdown_jump/retrained.csv")
                  if r["name"] == FINAL_RULE}
+    bear_reference = {r["period"]: r for r in strategy.read(strategy.ROOT / "bear_repair_revision/bear_upgrade_comparison.csv")}
     for rec in comparison:
-        if rec["name"] == "final_guard":
+        if rec["name"] == "final_guard" and rec["phase"] in reference:
             for key in ("total_return", "max_drawdown", "order_count", "fees_paid"):
                 if not math.isclose(rec[key], float(reference[rec["phase"]][key]), rel_tol=1e-9, abs_tol=1e-7):
                     raise ValueError(f"主方案参考结果不一致：{rec['phase']}/{key}")
+        if rec["name"] == "bear_upgrade" and rec["phase"] in bear_reference:
+            for key, source in (("total_return", "new_return"), ("max_drawdown", "new_mdd")):
+                if not math.isclose(rec[key], float(bear_reference[rec["phase"]][source]), rel_tol=1e-9, abs_tol=1e-7):
+                    raise ValueError(f"熊市版参考结果不一致：{rec['phase']}/{key}")
 
 
-def plot_comparison(out, runs):
+def plot_comparison(out, runs, periods=("early", "history", "course"), filename="comparison.png"):
     os.environ.setdefault("MPLCONFIGDIR", str(market_data.ROOT / ".cache/matplotlib"))
     import matplotlib
     matplotlib.use("Agg")
@@ -169,9 +185,10 @@ def plot_comparison(out, runs):
               ("buy_hold_25", "Buy & hold 25%", "#c18b35", ":"),
               ("dual_consensus", "Dual consensus", "#218b78", "-"),
               ("adaptive_no_guard", "Adaptive, no guard", "#3978b5", "-"),
-              ("final_guard", "Final guard", "#a74968", "--"))
-    fig, axes = plt.subplots(2, 3, figsize=(13, 6.8), layout="constrained")
-    for col, phase in enumerate(("early", "history", "course")):
+              ("final_guard", "Final guard", "#a74968", "--"),
+              ("bear_upgrade", "Bear filter", "#6b42a0", "-"))
+    fig, axes = plt.subplots(2, len(periods), figsize=(13, 6.8), layout="constrained")
+    for col, phase in enumerate(periods):
         for name, label, color, style in traces:
             marks = runs[phase, name]["curve"]
             dates = [datetime.fromisoformat(r["timestamp"]) for r in marks]
@@ -179,7 +196,8 @@ def plot_comparison(out, runs):
                               label=label, color=color, ls=style, lw=1.2)
             axes[1, col].plot(dates, [r["drawdown"] for r in marks], color=color, ls=style, lw=1.2)
         axes[0, col].set_title({"early": "2018-2022", "history": "2023 to 2025-10-09",
-                                "course": "Course evaluation period"}[phase])
+                                "course": "Course evaluation period", "2018": "2018 bear market",
+                                "2022": "2022 bear market"}[phase])
         for ax in axes[:, col]:
             ax.yaxis.set_major_formatter(PercentFormatter(1.0))
             ax.grid(alpha=0.2)
@@ -187,8 +205,8 @@ def plot_comparison(out, runs):
     axes[0, 0].set_ylabel("Net cumulative return")
     axes[1, 0].set_ylabel("Drawdown at daily close")
     handles, labels = axes[0, 0].get_legend_handles_labels()
-    fig.legend(handles, labels, loc="outside lower center", ncol=5, frameon=False)
-    fig.savefig(out / "comparison.png", dpi=170, facecolor="white")
+    fig.legend(handles, labels, loc="outside lower center", ncol=3, frameon=False)
+    fig.savefig(out / filename, dpi=170, facecolor="white")
     plt.close(fig)
 
 
@@ -226,12 +244,14 @@ def main():
             market_data.write_csv(out / "ledgers" / f"{phase}_{name}_{suffix}.csv", result[field],
                                  fields=trade_fields if field == "trades" else None)
     plot_comparison(out, runs)
+    plot_comparison(out, runs, ("2018", "2022"), "bear_market_comparison.png")
     tcn.write_json(out / "experiment.json", {
         "signal_source": "retrained" if args.retrain else "archived", "runtime": runtime,
         "input_signals_sha256": file_hash(input_path), "source_sha256": source_hashes(),
         "comparison_code_sha256": file_hash(Path(__file__)),
         "guard_code_sha256": file_hash(market_data.ROOT / "run.py"),
-        "periods": strategy.PERIODS, "strategies": NAMES, "fixed_guard": FINAL_RULE,
+        "risk_code_sha256": file_hash(market_data.ROOT / "risk.py"), "configuration": snapshot(),
+        "periods": COMPARISON_PERIODS, "strategies": NAMES, "fixed_guard": FINAL_RULE,
         "capital": CAPITAL, "fee_rate_each_side": features.FEE_RATE, "slippage_rate_each_side": 0.0,
         "cost_scenarios": [{"fee": fee, "slippage": slip} for fee, slip in COSTS],
         "execution": "Previous-close signal, next open; T+1; rebalance only when target changes; final close liquidation.",
@@ -239,7 +259,7 @@ def main():
         "low_exposure_baseline": "25%/50% initial target; hold shares and cash thereafter, allowing weight to drift. No ex-post exposure matching.",
         "turnover": "Sum of buy and sell executed notionals divided by initial capital.",
         "cost_control": "Freeze all model votes, switching and guard decisions at standard costs; vary execution costs only.",
-        "scope": "early, history, course, forward are separate accounts; development and check_2025 overlap history.",
+        "scope": "Separate cash-start accounts; development/check_2025 overlap history and 2018/2022 overlap early.",
         "post_hoc": "All periods have already been viewed. These are diagnostic comparisons, not new blind tests; no strategy selection is performed.",
     })
     for rec in comparison:

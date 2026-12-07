@@ -1,5 +1,5 @@
 {
-  "signal_source": "archived",
+  "signal_source": "retrained",
   "runtime": {
     "python": "3.12.10",
     "numpy": "2.5.3",
@@ -10,15 +10,68 @@
     "data/raw/SZ#399006.txt": "8fd58e19cc6abbb7e1bf64dfe317dd65ea1c1e37632d5ebe4e306ec475dab1b4",
     "outputs/step16/external_prices.csv": "de34b741606076c1c1c62945dfb02804360bfe92222397ca86e71e1075e5111b",
     "outputs/step17/new_session.csv": "96b3c9640ca9df900ca053a25bd8ac6e80721ac555a2e24595c5f045c23fdd1b",
-    "features.py": "97c192e812c16c0ced31bc4ebcaaace19833a5df25efee836fee1f8d6e192a01",
-    "tcn.py": "2e406af660beec6798cc466c302ff843a54f53c026f38f2a9a76bcf9c45eaab3",
-    "utility.py": "844ce33bbab84e0d57b25ebb116780afcfd5bab414d125514f47dc819ce11211",
-    "strategy.py": "2cee3d39b19a58c9309cb5c98a8eab9ce01288d8b6209b40b16dae685855dc6c",
+    "features.py": "ab7da7627595430d47c5aeee5f9c70d73fbf9eedbf8747b109f5b678bce60540",
+    "tcn.py": "1b2fa39cb3e20e18e3e4e0da56510740ddba8160629adaf4306d3d5c6d04d88e",
+    "utility.py": "ca14f783fab09429b807faad858bcf78a20dfdb6172263f4b83e3e611ab01ff6",
+    "strategy.py": "ad077c31e9cfc73d3e509821ee5708ead64bd730243406dc84225664612a795f",
     "backtest.py": "f728957d339409c1f723440f6b3452f898ca6b39d6aa473b552f07f94fc7c31b",
-    "market_data.py": "706baefe31a6e7f9a16137427cd834d0dec5a9f77eb4ba6379432ded1ebd56cf"
+    "market_data.py": "b24ec885e347263f4c6287511952453e1241b6ef5926dc6e421f86196f2e6e53",
+    "settings.py": "e0272e44dcf623ad2ed0a41b35f6555ef39792549a04b48143fb010864fdb1c0"
   },
-  "comparison_code_sha256": "c317df3f1e138aac50a00c2a3f4d1965e21ed43000d2abe8d127d115f55cb3bf",
+  "comparison_code_sha256": "32de19c1962acce6c579e38189bfd3343a7e4c6dbdbfb97c8390c8da5c04c0c6",
   "guard_code_sha256": "8a0c14d84471c3b14af45a774c2214945b16c213383d8105c4afa444d21db21f",
+  "risk_code_sha256": "9c0fa29d62577edec8abb873cf1cb22d05b6acd95739e0a5451b95367e5feb60",
+  "configuration": {
+    "market": {
+      "start": "2025-10-10",
+      "end": "2026-10-23",
+      "validation_start": "2023-01-01",
+      "training_cutoff": "2025-10-09",
+      "train_window": 1260,
+      "refit_every": 20
+    },
+    "trading": {
+      "capital": 100000.0,
+      "fee_rate": 0.0005,
+      "entry_return": 0.001,
+      "final_guard": "two_stage_midcap"
+    },
+    "bear": {
+      "momentum_window": 252,
+      "decline": 0.05,
+      "trend_window": 10,
+      "volatility_window": 20,
+      "annual_volatility": 0.2,
+      "sessions_per_year": 252
+    },
+    "tcn": {
+      "epochs": 12,
+      "lookback": 31,
+      "channels": 8,
+      "dilations": [
+        1,
+        2,
+        4,
+        8
+      ],
+      "seed": 2026,
+      "learning_rate": 0.001,
+      "weight_decay": 0.01,
+      "batch": 128,
+      "dropout": 0.05
+    },
+    "utility": {
+      "cutoff": 0.5,
+      "turnover_smoothing": 0.02,
+      "l2": 0.0001
+    },
+    "forecast": {
+      "shrink": 0.25,
+      "bootstrap_seed": 2026,
+      "bootstrap_block_days": 10,
+      "bootstrap_draws": 4000
+    }
+  },
   "periods": {
     "early": [
       "2018-01-01",
@@ -43,6 +96,14 @@
     "forward": [
       "2026-10-28",
       "2026-11-17"
+    ],
+    "2018": [
+      "2018-01-01",
+      "2018-12-31"
+    ],
+    "2022": [
+      "2022-01-01",
+      "2022-12-31"
     ]
   },
   "strategies": [
@@ -55,7 +116,8 @@
     "dual_consensus",
     "ridge_only",
     "adaptive_no_guard",
-    "final_guard"
+    "final_guard",
+    "bear_upgrade"
   ],
   "fixed_guard": "two_stage_midcap",
   "capital": 100000.0,
@@ -88,6 +150,6 @@
   "low_exposure_baseline": "25%/50% initial target; hold shares and cash thereafter, allowing weight to drift. No ex-post exposure matching.",
   "turnover": "Sum of buy and sell executed notionals divided by initial capital.",
   "cost_control": "Freeze all model votes, switching and guard decisions at standard costs; vary execution costs only.",
-  "scope": "early, history, course, forward are separate accounts; development and check_2025 overlap history.",
+  "scope": "Separate cash-start accounts; development/check_2025 overlap history and 2018/2022 overlap early.",
   "post_hoc": "All periods have already been viewed. These are diagnostic comparisons, not new blind tests; no strategy selection is performed."
 }

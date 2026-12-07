@@ -47,15 +47,16 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.linear_model import Ridge
 
 import math
+from settings import OUTPUT_ROOT, PERIODS as SHARED_PERIODS, TRADING
 
 
 BASE = 'both_100'
 
 PRIMARY = 'two_year_evidence'
 
-ROOT = Path(__file__).resolve().parent / 'outputs'
+ROOT = OUTPUT_ROOT
 
-PERIODS = {'early': ('2018-01-01', '2022-12-31'), 'development': ('2023-01-01', '2024-12-31'), 'check_2025': ('2025-01-01', '2025-10-09'), 'history': ('2023-01-01', '2025-10-09'), 'course': ('2025-10-10', '2026-10-23'), 'forward': ('2026-10-28', '2026-11-17')}
+PERIODS = dict(SHARED_PERIODS)
 
 ARCHIVE = Path(__file__).resolve().parent / 'outputs/adaptive_consensus_from_prices'
 
@@ -63,13 +64,13 @@ BALANCED = 'balanced_fallback'
 
 CONFIG = {'one_year': (252, 0, 1, 1.0), 'two_year': (504, 0, 1, 1.0), 'two_year_half_fallback': (504, 0, 1, 0.5), 'two_year_evidence': (504, 1, 1, 1.0), 'two_year_quarterly': (504, 0, 3, 1.0), 'one_year_annual': (252, 0, 12, 1.0)}
 
-COST = 0.0010000000833333459
+COST = TRADING.roundtrip_log_cost
 
 CSV = Path(__file__).resolve().parent / 'outputs/step16/external_prices.csv'
 
 RULES = {'daily': '每日比较，预测超过 0.10% 持有', 'buffer': '预测超过 0.10% 入场，降至 0% 或以下才退出', 'mean3': '最近三次预测的平均值超过 0.10% 持有，前两个交易日观望', 'review5': '从区间首日开始每五个交易日按 0.10% 门槛复查'}
 
-ENTRY = 0.001
+ENTRY = TRADING.entry_return
 
 
 INPUTS = ('return_1', 'return_5', 'return_20', 'ma_gap_20', 'volatility_20', 'price_position_20', 'candle_range', 'upper_shadow', 'lower_shadow', 'amount_ratio_20')
@@ -167,14 +168,14 @@ def plans_for(rows, records, names, configs=None):
             output[name].append({**r, 'strategy_weight': w, 'review_asof': review, 'profit_score': score, 'switched': bool(part), 'ridge_allocation': part})
     return output
 
-def panel(rows, phase, raw=None):
+def panel(rows, phase, raw=None, *, refit_every=None):
     if raw is None:
         if phase == 'warm':
             raw = [r for r in read(ROOT / 'step17_history/continuous_trend_vote_signals.csv') if r['target_date'] < '2018-01-01']
         else:
             raise ValueError('Historical or coursework panel requires supplied forecasts')
     first, last = (raw[0]['target_date'], raw[-1]['target_date'])
-    estimates = forecasts(rows, first, last)
+    estimates = forecasts(rows, first, last, refit_every=refit_every)
     index = {str(r['date']): i for i, r in enumerate(rows)}
     ridge = 0.0
     records = []
@@ -225,7 +226,10 @@ def weighted_forecasts(forecasts, rule):
     return weighted
 
 
-def forecasts(rows, first, last):
+def forecasts(rows, first, last, *, refit_every=None):
+    interval = features.REFIT_EVERY if refit_every is None else refit_every
+    if not isinstance(interval, int) or interval <= 0:
+        raise ValueError('重训间隔必须为正整数')
     opening, close = (np.array([r[k] for r in rows]) for k in ('open', 'close'))
     dates = [str(r['date']) for r in rows]
     intra = np.log(close / opening)
@@ -242,7 +246,7 @@ def forecasts(rows, first, last):
     result = []
     for offset, target in enumerate(target_days):
         i = target - 1
-        if offset % features.REFIT_EVERY == 0:
+        if offset % interval == 0:
             start, end = (i - 1 - features.TRAIN_WINDOW, i - 1)
             if start < 0 or not np.isfinite(x[start:end]).all() or (not np.isfinite(labels[start:end]).all()):
                 raise ValueError('Incomplete mature training window')
