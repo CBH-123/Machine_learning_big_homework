@@ -124,6 +124,12 @@ python -m unittest discover -s tests -v
 
 成本压力下，熊市版在 2018、2022 年双倍手续费的收益降至 +1.08%、+0.46%；标准费用再加单边 0.10% 滑点则降至 −0.63%、−2.73%。改善仍依赖成本假设，规则也在已查看的历史上形成，不能据此认定稳定外推。原主方案继续保留。年度冻结结果由 `python -m experiments bear_frozen` 复现，不混入本表的滚动训练比较。
 
+### 因子消融、收益归因和随机择时
+
+[查看完整结果与图表](outputs/research_evidence/README.md)。考核期去掉 K 线形态后，TCN 点位 RMSE 从 77.53 降至 77.36，但与固定效用票组合的扣费收益从 40.68% 降至 17.28%。把最佳五笔往返替换为现金后，原策略剩余收益为 16.96%。在交易次数、持仓天数和每段长度匹配的 10,000 次随机择时中，4 次同时达到原策略的收益与回撤水平。以上是事后诊断，未改变主策略。
+
+运行 `python -m experiments research_evidence` 可复算全套诊断，追加 `--retrain --workers 3` 可从原始行情重训全部六组 TCN。
+
 ### 实验源码与配置
 
 原先位于 `outputs/` 的 8 个实验脚本已迁入 [experiments/](experiments/README.md)，结果文件保留原路径；旧脚本路径作为兼容命令入口。推荐使用 `python -m experiments --list` 查看入口，例如 `python -m experiments bear_frozen`。共享参数集中于 `settings.py`，各研究的候选网格留在相应实验模块。冻结年度通过显式 `first`、`refit_every` 参数运行，避免临时改写全局训练节奏。

@@ -2,6 +2,8 @@
 
 在第二版主方案目录执行，环境见上级 `requirements.txt`：
 
+新增的 [独立研究入口](research_evidence.py) 使用 `python -m experiments research_evidence` 重算 [三项实验与图表](../outputs/research_evidence/README.md)。[分组重训](factor_training.py) 通过 `--retrain --workers 3` 启动，[择时检验与归因](timing.py) 只使用原策略归档和行情。下列 8 个历史入口继续保留。
+
 ```sh
 python -m experiments --list
 python -m experiments holdout_2022

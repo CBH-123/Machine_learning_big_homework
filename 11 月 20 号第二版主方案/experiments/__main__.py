@@ -4,6 +4,7 @@ import runpy
 import sys
 
 EXPERIMENTS = (
+    "research_evidence",
     "holdout_2022", "bear_market_2022", "bear_screen", "bear_frozen",
     "coursework_evaluation", "outline_audit", "price_forecast", "stable_price_forecast",
 )
