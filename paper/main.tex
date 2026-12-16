@@ -1,0 +1,51 @@
+% !TeX program = xelatex
+% 中文主文件。组员信息在 authors.tex；所有图随工程提供。
+\documentclass[UTF8,a4paper,zihao=-4,fontset=fandol,scheme=plain]{ctexart}
+\usepackage[left=21mm,right=21mm,top=23mm,bottom=22mm,headheight=26pt,headsep=5.5mm,footskip=10mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,xcolor,fancyhdr}
+\input{authors}
+\definecolor{ink}{HTML}{18364C}
+\definecolor{accent}{HTML}{00776C}
+\definecolor{quiet}{HTML}{485F6C}
+\definecolor{rulegray}{HTML}{B6CACD}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{2.3pt}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{3pt}
+\setlength{\tabcolsep}{4pt}
+\newcommand{\bodyfont}{\fontsize{11.1pt}{16.9pt}\selectfont}
+\newcommand{\tablefont}{\fontsize{9.6pt}{12.4pt}\selectfont}
+\newcommand{\smalltxt}{\fontsize{9.5pt}{14pt}\selectfont}
+\newcommand{\paperbold}[1]{{\sffamily\bfseries\color{ink}#1}}
+\newcommand{\paperSec}[2]{\par\addvspace{8pt}\noindent{\sffamily\bfseries\fontsize{15.3pt}{20pt}\selectfont
+  \textcolor{accent}{#1}\hspace{.65em}\textcolor{ink}{#2}}\par\nobreak\vspace{2pt}}
+\newcommand{\paperSub}[1]{\par\addvspace{5pt}\noindent{\sffamily\bfseries\fontsize{11.8pt}{16pt}\selectfont\color{ink}#1}\par\nobreak}
+\newcommand{\capline}[2]{\par\vspace{3pt}{\centering\smalltxt\color{quiet}\textcolor{accent}{\sffamily\bfseries #1}\enspace #2\par}}
+\newcommand{\panel}[2]{\begin{minipage}[c]{.482\linewidth}\centering\setlength{\parskip}{0pt}#1\par #2\end{minipage}}
+\newcommand{\pair}[2]{\par\addvspace{6pt}\noindent #1\hfill #2\par\addvspace{5pt}}
+\newcommand{\pic}[1]{\includegraphics[width=\linewidth]{figures/#1.png}}
+\newcommand{\tstart}[2]{\tablefont\renewcommand{\arraystretch}{#1}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}#2@{}}\toprule}
+\newcommand{\tend}{\bottomrule\end{tabular*}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\smalltxt\textcolor{ink}{\sffamily 机器学习投资课程作业\quad 2026}}
+\fancyhead[R]{\smalltxt\textcolor{accent}{\sffamily 题目一\quad 创业板指数增强}}
+\fancyfoot[L]{\smalltxt\textcolor{quiet}{创业板指\enspace 399006\qquad 考核期\enspace 2025.10.10\,--\,2026.10.23}}
+\fancyfoot[R]{\smalltxt\textcolor{accent}{\sffamily\bfseries\thepage}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .5pt\hfill}}
+\raggedbottom
+\emergencystretch=1.6em
+\begin{document}
+\bodyfont
+\input{01-data}
+\newpage
+\input{02-model}
+\newpage
+\input{03-prediction}
+\newpage
+\input{04-portfolio}
+\newpage
+\input{05-evidence}
+\end{document}

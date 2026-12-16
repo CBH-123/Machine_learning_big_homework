@@ -1,5 +1,7 @@
 # 创业板指数模拟交易｜第二版主方案
 
+[课程报告 PDF](paper/ChiNext_Report.pdf) · [LaTeX 源码与复核方法](paper/README.md) · [图表生成脚本](paper/plots.py)
+
 [中文作业要求](docs/2026_Coursework_Chinese.docx) · [主方案文件夹](11%20%E6%9C%88%2020%20%E5%8F%B7%E7%AC%AC%E4%BA%8C%E7%89%88%E4%B8%BB%E6%96%B9%E6%A1%88/README.md)
 
 [12 月 6 日改动记录](11%20%E6%9C%88%2020%20%E5%8F%B7%E7%AC%AC%E4%BA%8C%E7%89%88%E4%B8%BB%E6%96%B9%E6%A1%88/outputs/2026-12-06.md) · [论文大纲](论文大纲/README.md)

@@ -1,0 +1,29 @@
+\paperSec{5}{收益来源、稳健性与结论}
+\paperSub{5.1\quad 预测方向错了，交易为什么仍能盈利}
+2025 年 10 月 10 日收盘 3,113.26 点，TCN 预测上涨 0.1013\%，效用得分 0.839。13 日开盘以 2,975.03 点买入，当日收盘 3,078.76 点，虽低于前收，却高于买价。效用得分降至 0.344，次日开盘以 3,121.00 点卖出，扣费后盈利 4.80\%。相反，10 月 31 日两票均同意买入，指数从开盘 3,260.26 点跌至下一开盘 3,179.30 点，扣费亏损 2.58\%，为最大单笔亏损。
+
+\pair{\panel{\pic{votes}}{\capline{图 5}{按投票分组的开盘到开盘平均涨跌幅}}}%
+{\panel{\pic{random}}{\capline{图 6}{随机择时的收益和回撤，星号为主策略}}}
+
+65 个持仓日中，TCN 判对收盘方向 37 次，开盘至下一开盘上涨 39 次。两票均同意时，开盘至下一开盘平均上涨 0.607\%，仅 TCN 同意的 48 日和仅效用模型同意的 80 日分别下跌 0.694\% 和 0.261\%（末日无后续开盘，已排除）。早期两票均同意时平均仅涨 0.017\%。
+
+\paperSub{5.2\quad 随机择时、收益集中度与成本}
+固定 65 个持仓日和 41 段持仓的长度，随机打乱段序和空仓间隔，沿用 T+1 和原费率。10,000 条路径的收益中位数为 $-9.01\%$，回撤中位数为 18.69\%。13 条收益不低于主策略，45 条回撤不高于主策略，4 条同时满足。这一频数取决于给定行情和持仓结构。
+
+41 笔往返中 29 笔盈利。按实际持仓分解，日内和隔夜对数收益分别累积 28.50\% 和 9.74\%，扣除 4.10\% 的对数成本，净对数收益为 34.13\%（按未舍入值计算），折合简单收益 40.68\%。剔除最佳 5 笔后收益为 16.96\%，保留全部交易并另加单边 0.10\% 滑点时收益为 29.61\%。
+
+\paperSub{5.3\quad 结论与局限}
+考核期内，保留原始信号比仅缩小预测幅度收益更高。历史期加入分档保护后，切换策略的回撤由 25.16\% 降至 21.73\%，仍高于仅用双模型的 15.63\%。早期仅用双模型亏损 15.01\%。由此可见，双模型的优势随市场阶段变化。后续应冻结规则，用新增行情和可交易基金检验。
+
+\begingroup
+\renewcommand{\refname}{参考文献}
+\renewcommand{\section}[2]{\par\addvspace{4pt}\noindent\paperbold{参考文献}\par}
+\fontsize{8.8pt}{11.1pt}\selectfont
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1.3pt}\setlength{\parskip}{0pt}
+\bibitem{brock} Brock W, Lakonishok J, LeBaron B. Simple technical trading rules and the stochastic properties of stock returns. \emph{Journal of Finance}, 1992, 47(5), 1731--1764.
+\bibitem{bai} Bai S, Kolter J Z, Koltun V. An empirical evaluation of generic convolutional and recurrent networks for sequence modeling. arXiv:1803.01271, 2018.
+\bibitem{adamw} Loshchilov I, Hutter F. Decoupled weight decay regularization. \emph{ICLR}, 2019. arXiv:1711.05101.
+\bibitem{moody} Moody J, Saffell M. Learning to trade via direct reinforcement. \emph{IEEE Transactions on Neural Networks}, 2001, 12(4), 875--889.
+\end{thebibliography}
+\endgroup
