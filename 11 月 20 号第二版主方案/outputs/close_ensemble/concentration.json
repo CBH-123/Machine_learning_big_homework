@@ -1,0 +1,22 @@
+{
+  "first_course_order": {
+    "date": "2025-10-13",
+    "time": "09:30",
+    "side": "BUY",
+    "units": 33.59630826832208,
+    "price": 2975.03,
+    "fee": 49.97501249375313,
+    "signal_asof": "2025-10-10",
+    "provenance": "causal"
+  },
+  "profitable_round_trips": 29,
+  "round_trips": 41,
+  "course_without_top_5_trips": 0.16963820496841975,
+  "history_two_dates": [
+    "2024-09-30",
+    "2024-10-08"
+  ],
+  "history_two_day_return": 0.2980025000025137,
+  "history_without_two_days": 0.1669643904666518,
+  "ex_post_diagnostic_only": true
+}

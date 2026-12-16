@@ -1,0 +1,24 @@
+{
+  "annual_wins": 1,
+  "checks": {
+    "annual_wins_at_least_5": false,
+    "worst_drawdown": false,
+    "early_return": true,
+    "early_drawdown": true,
+    "history_return": false,
+    "history_drawdown": false,
+    "dual_disagreement": true,
+    "fallback_disagreement": true
+  },
+  "historical_candidate": "2026",
+  "worst_drawdown": {
+    "2026": 0.17594920882829923,
+    "mean10": 0.20264441551515922
+  },
+  "sha256": {
+    "history_training.json": "20ef69f259b2beaa558108a8464cc6dfb8237d18c8d107eaed8ad3f3012f0895",
+    "history_results.csv": "5562853c43190fecb7961c3812e87d1561b0c4e7b00687a8d2c8fe1b185c750b",
+    "history_stability.csv": "a70db4ed5a2ed84989ed7ad5f31e98446b7411f0e02dcaf95c4893ad148eceee",
+    "close_ensemble.py": "883a7510d6d43ae84ac19bdd226c76a9f6cab8722d9d10ae0abdf02b31af02ca"
+  }
+}
