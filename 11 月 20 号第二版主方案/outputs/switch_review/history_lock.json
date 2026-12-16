@@ -1,0 +1,58 @@
+{
+  "protocol": {
+    "fixed": {
+      "rules": [
+        "original",
+        "dual_only",
+        "relative504",
+        "confirm2"
+      ],
+      "sources": [
+        "2020",
+        "2021",
+        "2022",
+        "2023",
+        "2024",
+        "2025",
+        "2026",
+        "2027",
+        "2028",
+        "2029",
+        "mean10"
+      ],
+      "original": "Monthly prior 504 dual log returns: sum > stdev * sqrt(504).",
+      "dual_only": "Always use dual votes. No fallback or protection.",
+      "relative504": "Compare prior 504 net log returns. Dual must strictly beat Ridge.",
+      "confirm2": "Original test must favor the other branch for two successive month reviews, both directions.",
+      "insufficient_history": "Ridge",
+      "guard": "same two_stage_midcap whenever Ridge selected",
+      "switches": "Changes vs preceding trading session, including boundary day; no artificial reset.",
+      "evaluation": "Cash-start ledger for each year and block; continuous shadows since 2016.",
+      "comparison": "Within each source compare with original. Compare mean10 with default under each rule.",
+      "sensitivity": "All 45 pairs of single seeds, same rule. Listed rates are fractions of days.",
+      "scope": "Retrospective diagnostic only. No promotion or selection by formal returns.",
+      "history_checks": "For each fixed source, check both historical blocks for no lower net return and no higher drawdown, plus >=1 higher return, no higher worst annual drawdown and no lower pre-course return under 10bp extra one-way slippage. No automatic substitution."
+    },
+    "hashes": {
+      "experiments/switch_review.py": "e3a46fa581fe570155e1e6e7e26d8611c0e4f867ead325f4390c93d1bebe1d5b",
+      "experiments/close_ensemble.py": "883a7510d6d43ae84ac19bdd226c76a9f6cab8722d9d10ae0abdf02b31af02ca",
+      "experiments/close_seeds.py": "49a5758020662ca2a29f90e759e2392158f3e9969bea4336a6abc14624b34a72",
+      "outputs/close_ensemble/history_returns.csv": "d7f905b4b5124ae6816817cf86d6be68f0de983fc785b85cfe90998a15ba1079",
+      "outputs/close_ensemble/history_decision.json": "50d0047f9840b20c1808013edcc78b49d884bfe780851485dce1b77dd43d4de5",
+      "run.py": "8a0c14d84471c3b14af45a774c2214945b16c213383d8105c4afa444d21db21f",
+      "strategy.py": "ad077c31e9cfc73d3e509821ee5708ead64bd730243406dc84225664612a795f",
+      "settings.py": "e0272e44dcf623ad2ed0a41b35f6555ef39792549a04b48143fb010864fdb1c0",
+      "backtest.py": "f728957d339409c1f723440f6b3452f898ca6b39d6aa473b552f07f94fc7c31b",
+      "compare.py": "32de19c1962acce6c579e38189bfd3343a7e4c6dbdbfb97c8390c8da5c04c0c6"
+    }
+  },
+  "results": {
+    "history_metrics.csv": "51021f13d21c8892f4f6922481ea7bdc7233c347761b2fb9dadf08a7954d87a0",
+    "history_differences.csv": "9c9e0cccf245a7ca37dade048b42c8f8265b10d78dec0e6d6c672f39853789e4",
+    "history_daily.csv": "30284d64e8a5995d96bb3a849f805dcd1ea6aad8fc5bd94c0179a3939cb1c74a",
+    "history_dispersion.csv": "81e0706ebfe6ea341af1902f86f5059e76ecd0216336e6a45f38bc3190e18b40",
+    "history_overlap.csv": "5797604ab405b3884c8a20fa3ad814b9e473ef0bc87c43705b69ebdfdafba404",
+    "history_seed_summary.csv": "b6c99370623827cd5986af869c2c03a3681bcc97feaeef533fe621f987c20be5",
+    "history_checks.csv": "eedb60380fc6e2bedf7fb629babb5c1f27c9ddda77aeb5eb177c9f9c737315a3"
+  }
+}

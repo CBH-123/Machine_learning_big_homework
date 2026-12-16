@@ -1,5 +1,44 @@
 # 实验入口
 
+## 第二次复评
+
+安装第二版依赖后在第二版目录执行。下方任选一条，第二条包含第一条的全部对照。
+
+~~~sh
+python -m experiments second_review
+python -m experiments second_review --refit --workers 2
+~~~
+
+入口 [second_review.py](second_review.py) 调用 [四组切换](switch_review.py)，先重算历史并记录配置和结果的校验值，再评估考核期。[交叉复算](switch_followup.py) 核对旧相对表现切换、持仓、账本与熊市扩展，[图表](switch_plot.py) 展示决策来源及连续收益。默认读取十个种子的历史预测。仅在加 `--refit` 时从行情运行 [20 组 TCN 拟合日程](refit_offsets.py)，此参数不会重训全量十种子。
+
+结果写入 [switch_review](../outputs/switch_review/README.md)，不更换主方案。分阶段命令为 `python -m experiments.switch_review --stage history` 和 `python -m experiments.switch_review --stage course`。修改方案导致校验不符时需重新运行历史阶段。
+
+## 评审建议的专项实验
+
+只改收盘收益 TCN 的随机初始化。固定种子 2020–2029，算术平均预测收益后，再按原来的门槛投票。效用模型和 Ridge 沿用经过 SHA-256 核验的同一份归档。无须外部评审文件。输出只写入 [close_ensemble](../outputs/close_ensemble/README.md)，保留主方案原始参数和账本。
+
+在第二版目录下使用 Python 3.12。快速复核可跳过下方两条 `close_seeds` 训练命令，直接加载随包提供的逐日预测。若重训，按顺序完整执行。重训使用 CPU，默认并发两个进程，可将 `--workers` 设为 1 以节省内存。
+
+~~~sh
+python -m experiments close_seeds --stage history --workers 2
+python -m experiments close_ensemble --stage history
+python -m experiments close_seeds --stage course --workers 2
+python -m experiments close_ensemble --stage course
+python -m experiments disjoint_votes
+python -m experiments switch_attribution
+python -m experiments review_evidence
+python -m experiments review_plot
+python -m unittest discover -s tests -v
+~~~
+
+- [close_seeds](close_seeds.py) 按原时间块重训收盘收益模型。先落盘固定规则和输入摘要，再生成十列预测及拟合时间。只在考核前的流程完成后才运行考核段。
+- [close_ensemble](close_ensemble.py) 先重建连续账户，按历史数据判断是否达到替换条件。历史决策及源代码校验后，再计算考核期表现。旧归档与本次重训分开保留。
+- [disjoint_votes](disjoint_votes.py) 将十个种子分成两组，每组五个，遍历 126 种互补分法，只记录决策分歧，不按收益挑分组。
+- [switch_attribution](switch_attribution.py) 将信号和切换依据交叉替换，核对四种组合中两端与原账本一致，估算各模块对结果差异的贡献。此项只用于事后解释。
+- [review_evidence](review_evidence.py) 在默认种子上另做一次参数冻结，重算投票分组、日期移位、缩放门槛和收益集中度。[review_plot](review_plot.py) 读取以上结果绘图。
+
+## 既有实验
+
 在第二版主方案目录执行，环境见上级 `requirements.txt`：
 
 新增的 [独立研究入口](research_evidence.py) 使用 `python -m experiments research_evidence` 重算 [三项实验与图表](../outputs/research_evidence/README.md)。[分组重训](factor_training.py) 通过 `--retrain --workers 3` 启动，[择时检验与归因](timing.py) 只使用原策略归档和行情。下列 8 个历史入口继续保留。
