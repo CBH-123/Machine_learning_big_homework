@@ -1,5 +1,21 @@
 # 实验入口
 
+## 融合稿网络比较
+
+在第二版目录运行。先比较四种网络，再计算同种子 TCN 与分块 Transformer 的等权并行组合。
+
+~~~sh
+python -m experiments architecture_comparison
+python -m experiments parallel_ensemble
+python ../paper/verify_fusion.py
+~~~
+
+第一条默认校验并读取[逐日预测](../outputs/architecture_comparison/predictions.csv)。从原始行情重训时将第一条换成 `python -m experiments architecture_comparison --retrain --workers 2`，再执行后两条。已有输出会更新。训练和回放共用第二版经校验的效用票与岭回归票，重训这两种票的命令为 `python compare.py --retrain`。重新生成输入后若散列变化，也需重训价格网络。
+
+- [训练代码](architecture_training.py)沿用历史提交 `545d2ab` 中的 LSTM 和分块 Transformer。串联由 LSTM 输出全部隐状态后接分块 Transformer。原稿的实现未归档，详见[复核说明](../../paper/融合稿实验复核.md)。
+- [单网络](architecture_comparison.py)和[并行组合](parallel_ensemble.py)各自从 2016 年开始重建每种信号的月度切换，按区间独立建账。取[单网络汇总](../outputs/architecture_comparison/summary.csv)和[并行汇总](../outputs/parallel_ensemble/summary.csv)的 `period=course`、`branch=full`、`seed=2026` 行对照表 2。`dual` 只用双票，`price` 只评估点位基准。收益和回撤以小数存储。
+- [单网络每日账户](../outputs/architecture_comparison/course_daily.csv)与[并行每日账户](../outputs/parallel_ensemble/course_daily.csv)保留实际开盘仓位。[持仓区间](../outputs/parallel_ensemble/course_overlap.csv)按实际仓位是否大于零分组，末日没有下一开盘，不计入 251 个完整区间。
+
 ## 第二次复评
 
 安装第二版依赖后在第二版目录执行。下方任选一条，第二条包含第一条的全部对照。

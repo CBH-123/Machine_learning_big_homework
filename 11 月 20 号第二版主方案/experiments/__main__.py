@@ -9,6 +9,7 @@ EXPERIMENTS = (
     "coursework_evaluation", "outline_audit", "price_forecast", "stable_price_forecast",
     "close_seeds", "close_ensemble", "disjoint_votes", "switch_attribution",
     "review_evidence", "review_plot", "second_review",
+    "architecture_comparison", "parallel_ensemble",
 )
 
 

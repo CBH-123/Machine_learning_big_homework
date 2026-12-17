@@ -2,6 +2,8 @@
 
 [课程报告 PDF](paper/ChiNext_Report.pdf) · [LaTeX 源码与复核方法](paper/README.md) · [图表生成脚本](paper/plots.py)
 
+**12 月 17 日融合稿核对**　[独立复算与修改建议](paper/融合稿实验复核.md) · [逐项对照](paper/fusion_check.csv)。主策略收益 40.68%、最大回撤 6.78% 均已复现。历史版分块 Transformer 和等权并行的成绩与融合稿表 2 不同，引用该稿前请先核对摘要和第 3 节。
+
 [中文作业要求](docs/2026_Coursework_Chinese.docx) · [主方案文件夹](11%20%E6%9C%88%2020%20%E5%8F%B7%E7%AC%AC%E4%BA%8C%E7%89%88%E4%B8%BB%E6%96%B9%E6%A1%88/README.md)
 
 [12 月 6 日改动记录](11%20%E6%9C%88%2020%20%E5%8F%B7%E7%AC%AC%E4%BA%8C%E7%89%88%E4%B8%BB%E6%96%B9%E6%A1%88/outputs/2026-12-06.md) · [论文大纲](论文大纲/README.md)
