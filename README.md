@@ -1,6 +1,10 @@
 # 创业板指数模拟交易｜第二版主方案
 
-[课程报告 PDF](paper/ChiNext_Report.pdf) · [LaTeX 源码与复核方法](paper/README.md) · [图表生成脚本](paper/plots.py)
+[当前修订版课程论文（7页）](paper/创业板指数增强研究_修订版.pdf) · [可编辑 Word](paper/创业板指数增强研究_修订版.docx) · [报告说明与复核方法](paper/README.md)
+
+**论文结论更新：**正式主策略为双模型投票、月度切换与分档保护。弱市过滤仅作为探索性扩展；开盘至下一开盘收益的 TCN 误差没有胜过零收益朴素基准。报告已补充对齐交易目标的预测实验，并保留滑点后历史年度亏损的结果。当前考核期账户回测为净收益 +40.68%、最大收盘回撤 6.78%；结果为回顾性评估，且默认种子是十组中收益最高、回撤最低的一组。
+
+[历史五页 PDF（早期版本）](paper/ChiNext_Report.pdf) · [论文与复核方法](paper/README.md) · [历史图表脚本](paper/plots.py)
 
 [中文作业要求](docs/2026_Coursework_Chinese.docx) · [主方案文件夹](11%20%E6%9C%88%2020%20%E5%8F%B7%E7%AC%AC%E4%BA%8C%E7%89%88%E4%B8%BB%E6%96%B9%E6%A1%88/README.md)
 
@@ -30,7 +34,7 @@ python run.py --retrain
 | 四种切换、20 种重训日程 | [逐日接管图](11%20%E6%9C%88%2020%20%E5%8F%B7%E7%AC%AC%E4%BA%8C%E7%89%88%E4%B8%BB%E6%96%B9%E6%A1%88/outputs/switch_review/routes.png) · [年度对照](11%20%E6%9C%88%2020%20%E5%8F%B7%E7%AC%AC%E4%BA%8C%E7%89%88%E4%B8%BB%E6%96%B9%E6%A1%88/outputs/switch_review/annual_comparison.csv) |
 | 论文写作 | [五页大纲](论文大纲/五页版.md) · [现有报告及复核方法](paper/README.md) |
 
-本次补充实验未更改主策略的交易规则。现有报告基于此前版本，新增实验单独列出。
+新增报告已吸收周末补充实验，现有模型与交易规则没有因此改变。此前的 LaTeX 报告和初稿、融合稿保留作历史材料；请以 paper/README.md 链接的修订版为准。
 
 ~~~mermaid
 flowchart TD
