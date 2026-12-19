@@ -1,0 +1,42 @@
+test_date_rejected_on_unavailable_features (test_locked_history.HistoricalTests.test_date_rejected_on_unavailable_features) ... ok
+test_forbid_later_prices (test_locked_history.HistoricalTests.test_forbid_later_prices) ... ok
+test_historical_same_as_day_by_day (test_locked_history.HistoricalTests.test_historical_same_as_day_by_day) ... ok
+test_history_only (test_locked_history.HistoricalTests.test_history_only) ... ok
+test_read_forecasts_rejects_future (test_locked_history.HistoricalTests.test_read_forecasts_rejects_future) ... ok
+test_rolling_cutoff_and_known_targets (test_locked_history.HistoricalTests.test_rolling_cutoff_and_known_targets) ... ok
+test_score_penalizes_drawdown_and_weakest_year (test_locked_history.HistoricalTests.test_score_penalizes_drawdown_and_weakest_year) ... ok
+test_unique_candidates_and_clock (test_locked_history.HistoricalTests.test_unique_candidates_and_clock) ... ok
+test_history_has_four_inputs_no_selection_or_exam (test_locked_package.PackageTests.test_history_has_four_inputs_no_selection_or_exam) ... ok
+test_manifest_rejects_changed_input_and_bad_path (test_locked_package.PackageTests.test_manifest_rejects_changed_input_and_bad_path) ... ok
+test_replica_directory_gets_no_predictions (test_locked_package.PackageTests.test_replica_directory_gets_no_predictions) ... ok
+test_domestic_today_is_fictitious_prior_days_match (test_locked_review_boundary.QuoteBoundaryTest.test_domestic_today_is_fictitious_prior_days_match) ... ok
+test_must_fail_if_decision_uses_todays_open (test_locked_review_boundary.QuoteBoundaryTest.test_must_fail_if_decision_uses_todays_open) ... ok
+test_must_write_decision_before_reading_prices (test_locked_review_boundary.QuoteBoundaryTest.test_must_write_decision_before_reading_prices) ... ok
+test_block_intervals_are_deterministic (test_locked_review_compare.ReconciliationTest.test_block_intervals_are_deterministic) ... ok
+test_order_check_rejects_incorrect_fee_time_or_same_day_sale (test_locked_review_compare.ReconciliationTest.test_order_check_rejects_incorrect_fee_time_or_same_day_sale) ... ok
+test_price_errors_correct_and_missing_label_cannot_poison (test_locked_review_compare.ReconciliationTest.test_price_errors_correct_and_missing_label_cannot_poison) ... ok
+test_disqualification_mandatory (test_locked_review_history.HistoryTests.test_disqualification_mandatory) ... ok
+test_exclude_exam_and_validation_from_nomination (test_locked_review_history.HistoryTests.test_exclude_exam_and_validation_from_nomination) ... ok
+test_no_future_data_or_labels (test_locked_review_history.HistoryTests.test_no_future_data_or_labels) ... ok
+test_original_path_and_negative_guard (test_locked_review_history.HistoryTests.test_original_path_and_negative_guard) ... ok
+test_feed_only_takes_todays_prices_after_decision (test_locked_review_replica.ReplicaTests.test_feed_only_takes_todays_prices_after_decision) ... ok
+test_filters_and_price_trigger (test_locked_review_replica.ReplicaTests.test_filters_and_price_trigger) ... ok
+test_known_price_and_cash_ledger (test_locked_review_replica.ReplicaTests.test_known_price_and_cash_ledger) ... ok
+test_label_endpoints_and_no_same_day_answers (test_locked_review_replica.ReplicaTests.test_label_endpoints_and_no_same_day_answers) ... ok
+test_label_switch_at_refit (test_locked_review_replica.ReplicaTests.test_label_switch_at_refit) ... ok
+test_timezones_follow_actual_dates (test_locked_review_replica.ReplicaTests.test_timezones_follow_actual_dates) ... ok
+test_unseen_day_cannot_enter_today (test_locked_review_replica.ReplicaTests.test_unseen_day_cannot_enter_today) ... ok
+test_use_known_past_only_for_risk_normalization (test_locked_review_replica.ReplicaTests.test_use_known_past_only_for_risk_normalization) ... ok
+test_batches_and_timezones (test_locked_walk.CourseTests.test_batches_and_timezones) ... ok
+test_chinese_records_match_execution (test_locked_walk.CourseTests.test_chinese_records_match_execution) ... ok
+test_independent_decimal_account (test_locked_walk.CourseTests.test_independent_decimal_account) ... ok
+test_rank_from_history_only (test_locked_walk.CourseTests.test_rank_from_history_only) ... ok
+test_replay_writes_before_both_domestic_quotes (test_locked_walk.CourseTests.test_replay_writes_before_both_domestic_quotes) ... ok
+test_result_integrity (test_locked_walk.CourseTests.test_result_integrity) ... ok
+test_stream_exposes_date_first (test_locked_walk.CourseTests.test_stream_exposes_date_first) ... ok
+test_tampering_and_overwriting_are_blocked (test_locked_walk.CourseTests.test_tampering_and_overwriting_are_blocked) ... ok
+
+----------------------------------------------------------------------
+Ran 37 tests in 17.677s
+
+OK

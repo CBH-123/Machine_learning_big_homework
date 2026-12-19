@@ -1,0 +1,24 @@
+{
+  "matching": [
+    "2023_24.csv",
+    "2025.csv",
+    "fits.csv",
+    "nomination.json",
+    "outcome.json",
+    "predictions.csv",
+    "ranking.csv",
+    "total.csv"
+  ],
+  "no_exam_data": true,
+  "repeated_at_utc": "2026-12-19T08:28:44+00:00",
+  "run_1": {
+    "digest": "c2c63e598291105f468e02d095dc4b1534f698cc0a5ed4478b815cf18812aaba",
+    "finished": "2026-12-19T08:28:24+00:00",
+    "started": "2026-12-19T08:28:23+00:00"
+  },
+  "run_2": {
+    "digest": "c2c63e598291105f468e02d095dc4b1534f698cc0a5ed4478b815cf18812aaba",
+    "finished": "2026-12-19T08:28:43+00:00",
+    "started": "2026-12-19T08:28:42+00:00"
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "source_snapshots_verified": true,
+  "source_compare": "Full rows as parsed (including dates and all fields). History followed by assessment. Local exchange session dates.",
+  "limits": "The course index comes from the provided series. Other inputs are retrospective snapshots, not verified as originally published. Universe of 73 US candidates is exploratory.",
+  "tables": {
+    "index.csv": {
+      "raw": "SZ#399006.txt",
+      "raw_sha256": "c0d3b17d9f6d06f5eb4750533af4ea76d4aa752dadbec7809df9adebd71665c8",
+      "excludes_after_last_admissible": 2,
+      "history": {
+        "rows": 3728,
+        "first": "2010-06-01",
+        "last": "2025-10-09",
+        "sha256": "277ee49a9edb962ca1bdf9d3fde393d22466583cfb3885072339e59a6c0a22fa"
+      },
+      "exam": {
+        "rows": 252,
+        "first": "2025-10-10",
+        "last": "2026-10-23",
+        "sha256": "495a54b94822a2a055576926019536f4f27be94876e687ed352a1721cc6840ca"
+      },
+      "same": true
+    },
+    "china.csv": {
+      "raw": "china_daily.csv",
+      "raw_sha256": "c4491bbee518a5e6f88240795417d3799b5e9dd0e134c07d1db39e35622b6b7c",
+      "excludes_after_last_admissible": 40,
+      "history": {
+        "rows": 1883,
+        "first": "2018-01-02",
+        "last": "2025-10-09",
+        "sha256": "6b3af99d5d52a6d572f5d70bbaac68b933992e489fd3650d58fd7092dae7a910"
+      },
+      "exam": {
+        "rows": 252,
+        "first": "2025-10-10",
+        "last": "2026-10-23",
+        "sha256": "eec2d6f4f84e2466a9c237e18913ae7ef5aee21b8cd6869cd59ee0023eb8dbd9"
+      },
+      "same": true
+    },
+    "us.csv": {
+      "raw": "us_sessions.csv",
+      "raw_sha256": "94871e211222aa5d7b3d43214474d07702f7edc4df2e7920601897021fee5c52",
+      "excludes_after_last_admissible": 39,
+      "history": {
+        "rows": 2820,
+        "first": "2014-07-24",
+        "last": "2025-10-08",
+        "sha256": "59219467bde24e468c473568c500f4950965663fcb60cd673dbd4bc3ab64e14d"
+      },
+      "exam": {
+        "rows": 261,
+        "first": "2025-10-09",
+        "last": "2026-10-22",
+        "sha256": "16d5e0febd61a22e2d2ea7aeb16a1040201264ca76d51d18286e521f5be8d62b"
+      },
+      "same": true
+    },
+    "world.csv": {
+      "raw": "global_daily.csv",
+      "raw_sha256": "bcbc13626fc6c70ca4a15ee8c05cce6ca202a46d549b64a0fb662771871e1ed6",
+      "excludes_after_last_admissible": 39,
+      "history": {
+        "rows": 1960,
+        "first": "2017-12-20",
+        "last": "2025-10-08",
+        "sha256": "a630004bde85b6ea5ece783e0c427c4c2dac52235b718a39dcd9bffc159d977c"
+      },
+      "exam": {
+        "rows": 261,
+        "first": "2025-10-09",
+        "last": "2026-10-22",
+        "sha256": "e6c149ad3ee79b68522126ac5bb1a2174ad7e5dbf54927918884683ff85b0043"
+      },
+      "same": true
+    }
+  }
+}

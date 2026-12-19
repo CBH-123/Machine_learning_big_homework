@@ -1,0 +1,11 @@
+{
+  "frozen": "dc35ec68cfbe267abb0f4a9af2cc3f71dfece99d8fbb5a63c6e4c23804fde27a",
+  "daily_tests": 252,
+  "earlier_and_current_rows": 31878,
+  "verified_before_reveal": {
+    "index.csv": 252,
+    "china.csv": 252
+  },
+  "signals": "b68500b029b6944381fd1fe07ce0ea59e5418a989f9101b048ed9da00d95d6df",
+  "fits": "88432c80121bb4fe97b3d63fbb3d5cf2ca5c6431873c571ec87fe452b2c36d26"
+}

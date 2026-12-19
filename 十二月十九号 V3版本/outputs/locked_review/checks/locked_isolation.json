@@ -1,0 +1,26 @@
+{
+  "candidates": 375,
+  "command": "python -m experiments.locked_walk select --workers 4",
+  "days": 1883,
+  "identical_sha256": {
+    "frozen.json": "dc35ec68cfbe267abb0f4a9af2cc3f71dfece99d8fbb5a63c6e4c23804fde27a",
+    "frozen.sha256": "99dad64f9cad8435202964978b319fee5320ed0aa9b5d483f2ebb03dc1a8ff97",
+    "history_fits.csv": "c95eb8dbaca52546ccb50bda56dc4a112496e7fd57128d83526f804422f8b3a6",
+    "history_forecasts.csv": "a1a81a980d3ab4d2535aaa9fbd3ca4e0f6495e4f985532ed0adeef6f65ed4af0",
+    "omit_period.csv": "93283cc13eb80adef03b4a170a87dcf92c84a04e1b58d585df35f83ccc278464",
+    "protocol.json": "c1e932acd7e9dfdc6bd64d33eed15ce9ba2e43945a8883f0749c83ad4c4a6282",
+    "screen_history.csv": "651eb04e797e548c5421620f22b9f01b1397e5d49b07fe7500bffae8df668ecc",
+    "validation_ranking.csv": "5337114fbd135983fb7b3ca89f2d492efdf6de3c98e073745068aabcc9f83546",
+    "validation_signals.csv": "fd7e4ba1d05dc2819e0558f81c29fe51e04d7279dcd20a177b0565e8d596a5f6"
+  },
+  "legacy_zip_sha256": "052876bbfc8b6136825ce369742b29886d6ced9fd3e3f0184d8f49a9f8e5f1d5",
+  "matches": true,
+  "modes": [
+    "no exam directory",
+    "artificial 252 consecutive calendar rows per file alternating 55% and 185% of each last history price"
+  ],
+  "started": "2026-12-19T07:58:58+00:00",
+  "trains": 95,
+  "verified": "2026-12-19T08:04:32+00:00",
+  "winner": "ridge-15bp-etf-v63-on"
+}
