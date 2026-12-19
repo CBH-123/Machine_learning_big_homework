@@ -1,0 +1,26 @@
+{
+  "additional": null,
+  "candidate": "m000-b15-o0-a1",
+  "eligible": 1,
+  "files": {
+    "2023_24.csv": "783cdac0ee662ae8faac8b635b009301d8e2ecee950c248db6c025e8d70ac51c",
+    "2025.csv": "e998daf4f9d16b8ee8c7fbd70a106b366c1c5296380d7def79cd21bfe9958d0b",
+    "fits.csv": "feec2d88f34e64e543bc18a207e6a19854525c182c6eb0bb60c4fd260d55bd03",
+    "nomination.json": "fce07f2c9136b3da0f726761dfa6507ecc99591da4b994a95c0d9fb34e05dd7a",
+    "predictions.csv": "5384cbe36049a9faafcebfd6e5bda833d1374ddc1b3d85795b084da2691343d1",
+    "ranking.csv": "935925cf1946d9a0bad3a6278909df14e94447211b56f8dcd65c476fb07ce1bd",
+    "total.csv": "e5a17587cecce549137013ceb617140df4eb03b2263dbea96693041a790f62c2"
+  },
+  "latest_date": "2025-10-09",
+  "prediction_count": 668,
+  "primary": "ridge-15bp-etf-v63-on",
+  "rejected_on": [
+    "net",
+    "stressed",
+    "dd",
+    "extra",
+    "total_dd",
+    "no_best"
+  ],
+  "total": 36
+}

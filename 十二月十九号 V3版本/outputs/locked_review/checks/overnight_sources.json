@@ -1,0 +1,56 @@
+{
+  "collected": "2026-12-19",
+  "us_source": "https://query1.finance.yahoo.com/v8/finance/chart/{}?period1=1388534400&period2=1797552000&interval=1d&includePrePost=false",
+  "us_symbols": {
+    "GSPC": "^GSPC",
+    "IXIC": "^IXIC",
+    "DJI": "^DJI",
+    "SPY": "SPY",
+    "SOX": "^SOX",
+    "XLK": "XLK",
+    "XLF": "XLF",
+    "XLI": "XLI",
+    "XLY": "XLY",
+    "XBI": "XBI",
+    "XLE": "XLE",
+    "XLP": "XLP",
+    "QQQ": "QQQ",
+    "DIA": "DIA",
+    "IWM": "IWM",
+    "SMH": "SMH",
+    "RUT": "^RUT",
+    "ASHR": "ASHR",
+    "KWEB": "KWEB",
+    "CNXT": "CNXT",
+    "VIX": "^VIX"
+  },
+  "us_timezone": "America/New_York",
+  "us_prices": "quote.open / quote.close, not adjclose",
+  "us_range": [
+    "2014-07-24",
+    "2026-12-17"
+  ],
+  "us_sessions": 3120,
+  "cn_source": "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.399006&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61&klt=101&fqt=0&beg=20260901&end=20261218&lmt=100",
+  "cn_range": [
+    "2026-10-28",
+    "2026-12-18"
+  ],
+  "cn_sessions": 38,
+  "overlap_with_teacher": {
+    "days": 35,
+    "max_abs_diff": {
+      "open": 0.0,
+      "high": 0.0,
+      "low": 0.0,
+      "close": 0.0,
+      "volume": 1.0,
+      "amount": 14116.049987792969
+    }
+  },
+  "sha256_lf": {
+    "SZ#399006.txt": "8fd58e19cc6abbb7e1bf64dfe317dd65ea1c1e37632d5ebe4e306ec475dab1b4",
+    "us_sessions.csv": "94871e211222aa5d7b3d43214474d07702f7edc4df2e7920601897021fee5c52",
+    "chinext_followup.csv": "ec829d82c30611c3bf6886ac2b841eb55f85d90beb0115770607514244830cc0"
+  }
+}

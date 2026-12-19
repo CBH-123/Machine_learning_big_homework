@@ -1,0 +1,75 @@
+{
+  "all_decisions_equal": true,
+  "all_orders_equal_within_tolerance": true,
+  "batches": 13,
+  "caution": "Retrospective audit. Cannot verify original publication times or data vintages.",
+  "days": 252,
+  "errors": {
+    "etf": 3.9865680201423004e-14,
+    "etf_z": 1.1703416014086088e-12,
+    "gate": 1.734723475976807e-18,
+    "index": 0.0,
+    "rank": 0.0,
+    "ridge": 1.0408340855860843e-17,
+    "sector": 0.0,
+    "shock": 8.881784197001252e-16,
+    "style": 0.0,
+    "utility": 1.4988010832439613e-15,
+    "volume126": 0.0,
+    "volume63": 0.0
+  },
+  "examples": 32760,
+  "frozen": "dc35ec68cfbe267abb0f4a9af2cc3f71dfece99d8fbb5a63c6e4c23804fde27a",
+  "max_drawdown_difference": 1.250735626179278e-15,
+  "max_equity_difference": 1.6880221664905548e-09,
+  "minimum_hours_if_1800_et": 2.0,
+  "only_price_openings": 8,
+  "orders": {
+    "fills": 134,
+    "max_fee_error": 8.526512829121202e-13,
+    "max_units_error": 6.110667527536862e-13
+  },
+  "pnl": {
+    "fee": 9242.393720085145,
+    "intraday": 58775.38095416682,
+    "overnight": 44459.89072573374
+  },
+  "price": {
+    "block_resample_length": 20,
+    "close": {
+      "accuracy": 0.5317460317460317,
+      "direction_block95": [
+        0.4801587301587302,
+        0.5793650793650794
+      ],
+      "hits": 134,
+      "mae": 58.328381414439605,
+      "mae_delta": -0.27249160143338985,
+      "mae_delta_block95": [
+        -0.9236068734217494,
+        0.4361449739015365
+      ],
+      "mape": 0.016877236236101698,
+      "n": 252,
+      "naive_mae": 58.60087301587299,
+      "naive_mape": 0.01694702309832302,
+      "naive_rmse": 77.28746428570601,
+      "rmse": 77.16251378506242
+    },
+    "opening_to_opening": {
+      "accuracy": 0.5258964143426295,
+      "hits": 132,
+      "mae": 0.016385954314802952,
+      "n": 251,
+      "naive_mae": 0.01649144317558794,
+      "naive_rmse": 0.021447719117358453,
+      "rmse": 0.021215269399974625,
+      "unit": "log(open[t+1]/open[t]), from the gate return head. Final day has no course label."
+    },
+    "resamples": 10000,
+    "seed": 20261219
+  },
+  "price_condition_target_days": 26,
+  "price_in_openings": 17,
+  "total_target_days": 108
+}

@@ -1,0 +1,102 @@
+{
+  "version": 1,
+  "last_history_day": "2025-10-09",
+  "first_target": "2025-10-10",
+  "last_target": "2026-10-23",
+  "decision": {
+    "model": "ridge",
+    "entry": 0.0015,
+    "layer": "etf",
+    "volume_window": 63,
+    "filter_world": true
+  },
+  "code": "ridge-15bp-etf-v63-on",
+  "world": [
+    {
+      "asset": "YINN",
+      "feature": "YINN.day",
+      "direction": 1,
+      "pool": "listed",
+      "early_log_delta": 0.02539570598237053,
+      "recent_log_delta": 0.032532593459540564,
+      "score": 0.02586259192584554
+    },
+    {
+      "asset": "BABA",
+      "feature": "BABA.day",
+      "direction": 1,
+      "pool": "listed",
+      "early_log_delta": 0.02078980315072175,
+      "recent_log_delta": 0.039044599618869504,
+      "score": 0.025353502267758687
+    },
+    {
+      "asset": "FXI",
+      "feature": "FXI.gap",
+      "direction": 1,
+      "pool": "listed",
+      "early_log_delta": 0.04227650429188112,
+      "recent_log_delta": 0.021645934336754814,
+      "score": 0.024946547710492817
+    }
+  ],
+  "top_validation_row": {
+    "validation_rank": 1,
+    "code": "ridge-15bp-etf-v63-on",
+    "score": 0.11455021820478897,
+    "raw_score": 0.12134778224205184,
+    "worst_drawdown": 0.12460038997561274,
+    "trips": 167,
+    "model": "ridge",
+    "entry": 0.0015,
+    "layer": "etf",
+    "volume_window": 63,
+    "filter_world": true,
+    "stress_return_2023": 0.00830279830203784,
+    "stress_drawdown_2023": 0.12450318791939974,
+    "stress_return_2024": 0.4667194212312551,
+    "stress_drawdown_2024": 0.10106310812193109,
+    "stress_return_2025": 0.26183499923903497,
+    "stress_drawdown_2025": 0.12460038997561274,
+    "validation_return": 1.2026828423037794,
+    "validation_max_drawdown": 0.13486904057429838
+  },
+  "history": {
+    "index.csv": "277ee49a9edb962ca1bdf9d3fde393d22466583cfb3885072339e59a6c0a22fa",
+    "china.csv": "6b3af99d5d52a6d572f5d70bbaac68b933992e489fd3650d58fd7092dae7a910",
+    "us.csv": "59219467bde24e468c473568c500f4950965663fcb60cd673dbd4bc3ab64e14d",
+    "world.csv": "a630004bde85b6ea5ece783e0c427c4c2dac52235b718a39dcd9bffc159d977c"
+  },
+  "source": {
+    "features.py": "ab7da7627595430d47c5aeee5f9c70d73fbf9eedbf8747b109f5b678bce60540",
+    "settings.py": "e0272e44dcf623ad2ed0a41b35f6555ef39792549a04b48143fb010864fdb1c0",
+    "market_data.py": "b24ec885e347263f4c6287511952453e1241b6ef5926dc6e421f86196f2e6e53",
+    "tcn.py": "1b2fa39cb3e20e18e3e4e0da56510740ddba8160629adaf4306d3d5c6d04d88e",
+    "utility.py": "ca14f783fab09429b807faad858bcf78a20dfdb6172263f4b83e3e611ab01ff6",
+    "backtest.py": "f728957d339409c1f723440f6b3452f898ca6b39d6aa473b552f07f94fc7c31b",
+    "experiments/locked_walk/data.py": "3fac76de9eb05eb2b753471a0ca0c14d2bd14bfb883a1a53cbacb3505304c5d5",
+    "experiments/locked_walk/inputs.py": "383c430780219af1b926bbbe89a4c3c4ca293c7c726fdc44002e1517e61e1863",
+    "experiments/locked_walk/learn.py": "d32d5b1dcc8e38c13d236d146b5f2e2cbcfe968376dd6c5c46761b3c5e20a360",
+    "experiments/locked_walk/strategy.py": "d540062d9b74a2237dff92c8047f331dfec5d825a33a56a5ceaacbcaf5115159",
+    "experiments/locked_walk/selection.py": "97565d6fd60a54be978a9380fb5a2e62e886db44490b6a05be3f0c39ca1dc38b",
+    "experiments/locked_walk/development.py": "c27c4278d555993dc0d4e96eafa3239dee6119f84c42f4298f73e3e1ba880bfd",
+    "experiments/locked_walk/freeze.py": "c69e04177df99d8e4cd6a746b921322a28b84700cff1da86a5f5849f7cbd78b0",
+    "experiments/locked_walk/replay.py": "9ee30643628e34c35adc049a282037f423747d9f53bff409eefdb62d5c8b0f70",
+    "experiments/overnight_reversal/account.py": "636233393165664a70fa0c1a0c2cda5cfe8f29a70501697bdcd45927e028b6d0",
+    "experiments/overnight_reversal/base.py": "1502975f3a419f696c7908e566d0e34febb22b91f5191bdf894b2c4da95fe967",
+    "experiments/overnight_reversal/market.py": "fe315342ff6e69ea21982095029ec393e31434030ebf0121256405143a16af0b",
+    "experiments/overnight_reversal/signals.py": "5a2a9f50c3ed9b58ddceb51b7aadd9bebf110c16c61613833b62771092fcc2a2",
+    "experiments/relative_reversal/screen.py": "79b5a696b1cc1d1b5c54c6f9da448d0f9a1d327f50fbe39e72096ccee3b207c5",
+    "experiments/relative_reversal/indicators.py": "f8f68dfde50920d6fe3d544c6d18173811c6ecd85e6b82d5c05244cde758ddde",
+    "experiments/relative_reversal/snapshot.py": "43ebaad8cff36219c829645aa71ba5ea3f3dd6262bb42c03c68d607b628fda2e"
+  },
+  "selection": {
+    "history_forecasts.csv": "a1a81a980d3ab4d2535aaa9fbd3ca4e0f6495e4f985532ed0adeef6f65ed4af0",
+    "history_fits.csv": "c95eb8dbaca52546ccb50bda56dc4a112496e7fd57128d83526f804422f8b3a6",
+    "validation_ranking.csv": "5337114fbd135983fb7b3ca89f2d492efdf6de3c98e073745068aabcc9f83546",
+    "validation_signals.csv": "fd7e4ba1d05dc2819e0558f81c29fe51e04d7279dcd20a177b0565e8d596a5f6",
+    "screen_history.csv": "651eb04e797e548c5421620f22b9f01b1397e5d49b07fe7500bffae8df668ecc",
+    "omit_period.csv": "93283cc13eb80adef03b4a170a87dcf92c84a04e1b58d585df35f83ccc278464",
+    "protocol.json": "c1e932acd7e9dfdc6bd64d33eed15ce9ba2e43945a8883f0749c83ad4c4a6282"
+  }
+}

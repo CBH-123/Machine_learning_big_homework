@@ -1,0 +1,95 @@
+{
+  "frozen_sha256": "dc35ec68cfbe267abb0f4a9af2cc3f71dfece99d8fbb5a63c6e4c23804fde27a",
+  "policy": "ridge-15bp-etf-v63-on",
+  "model": "ridge",
+  "sessions": 252,
+  "fits": 13,
+  "retrain_after_initial": 12,
+  "course": {
+    "first_day": "2025-10-10",
+    "last_day": "2026-10-23",
+    "days": 252,
+    "net_return": 0.939928779598157,
+    "final_equity": 193992.8779598157,
+    "max_drawdown": 0.08925052672257527,
+    "sharpe_rf_zero": 3.4066753679978765,
+    "roundtrips": 67,
+    "exposure": 0.4246031746031746,
+    "flat_sessions": 145,
+    "longest_flat": 8,
+    "fee": 0.0005,
+    "slippage": 0.0,
+    "orders": 134,
+    "fees_paid": 9242.393720085189,
+    "profitable_roundtrips": 49
+  },
+  "reached_200": false,
+  "gap_to_300k": 106007.1220401843,
+  "buy_hold": {
+    "first_day": "2025-10-10",
+    "last_day": "2026-10-23",
+    "days": 252,
+    "net_return": -0.1699580736553572,
+    "final_equity": 83004.19263446429,
+    "max_drawdown": 0.41058877078858824,
+    "sharpe_rf_zero": -0.3618116947853621,
+    "roundtrips": 1,
+    "exposure": 1.0,
+    "flat_sessions": 0,
+    "longest_flat": 0,
+    "fee": 0.0005,
+    "slippage": 0.0
+  },
+  "close_peak": "2026-06-30",
+  "close_trough": "2026-07-13",
+  "intraday": {
+    "low_first": {
+      "max_drawdown": 0.11557477944512673,
+      "peak": "2026-07-01",
+      "trough": "2026-07-30"
+    },
+    "high_first": {
+      "max_drawdown": 0.11557477944512673,
+      "peak": "2026-07-01",
+      "trough": "2026-07-30"
+    }
+  },
+  "prediction": {
+    "mean_absolute_error": 58.3283814144396,
+    "previous_close_error": 58.60087301587299,
+    "direction_accuracy": 0.5317460317460317
+  },
+  "concentration": {
+    "best_day": "2026-06-15",
+    "best_day_return": 0.05304476092263122,
+    "slippage_bp_to_double": -2.2758148641373475,
+    "without_top_days": {
+      "1": 0.8422092313516578,
+      "3": 0.6948255482618029,
+      "5": 0.5896757249173878,
+      "10": 0.3866728102976737
+    },
+    "without_top_trips": {
+      "1": 0.8155463149584212,
+      "3": 0.6387658859713274,
+      "5": 0.5198576673137518,
+      "10": 0.3321885769592523
+    }
+  },
+  "input_files": {
+    "index.csv": "495a54b94822a2a055576926019536f4f27be94876e687ed352a1721cc6840ca",
+    "china.csv": "eec2d6f4f84e2466a9c237e18913ae7ef5aee21b8cd6869cd59ee0023eb8dbd9",
+    "us.csv": "16d5e0febd61a22e2d2ea7aeb16a1040201264ca76d51d18286e521f5be8d62b",
+    "world.csv": "e6c149ad3ee79b68522126ac5bb1a2174ad7e5dbf54927918884683ff85b0043"
+  },
+  "output_csv": {
+    "daily.csv": "a902b5e0e345d83c0fdfebce032d02e207fe2ace2fe9c4191f10a6a2e28188ae",
+    "execution.csv": "b4c88e221ae003e4217b35b31fecb881c03d54020aa3526bfcb737f11b62fe79",
+    "fits.csv": "88432c80121bb4fe97b3d63fbb3d5cf2ca5c6431873c571ec87fe452b2c36d26",
+    "months.csv": "4aa82ffee946e95376f9ee669dee58704ffff27bdbda17690144e3e801267ee0",
+    "orders.csv": "e0760d4c0c5d37310dcdf768de360ebe12a083cc8e5757255870abc1ddb6d456",
+    "signals.csv": "b68500b029b6944381fd1fe07ce0ea59e5418a989f9101b048ed9da00d95d6df",
+    "slippage.csv": "62bc77ec7e33514a4e5ed7fc4fb4bb5df89ebfa77055b14e7e7ae035781ae38a",
+    "trades.csv": "57f6aab6cd541bcd0e3748f5aad50ae76ee82bd892eb6432cbb5a6cb487081a9"
+  }
+}

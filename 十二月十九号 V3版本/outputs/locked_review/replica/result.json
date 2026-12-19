@@ -1,0 +1,39 @@
+{
+  "batches": [
+    "2025-10-09",
+    "2025-11-06",
+    "2025-12-04",
+    "2026-01-05",
+    "2026-02-02",
+    "2026-03-10",
+    "2026-04-08",
+    "2026-05-11",
+    "2026-06-08",
+    "2026-07-07",
+    "2026-08-04",
+    "2026-09-01",
+    "2026-09-30"
+  ],
+  "decision_count": 252,
+  "entries": 67,
+  "equity": 193992.87795981544,
+  "files": {
+    "daily.csv": "2a3e21b1c56948e940db396e0a69f34b25c31e5e1133a5f620cf4583b3d9fcaf",
+    "decisions.csv": "dbc547fb2eb4df2c0d0a1d5e61ab960da45c21215264cf0a424cee290fe7e043",
+    "orders.csv": "879a100d821ed80320f55184cce7fc99f941fccd0f02af44e9f9a0c19e925f98",
+    "samples.csv": "7936f9214e2b1c13b0d0901a06ca9265aefc2f598685fe836ae6b80c16985eae"
+  },
+  "fills": 134,
+  "frozen": "dc35ec68cfbe267abb0f4a9af2cc3f71dfece99d8fbb5a63c6e4c23804fde27a",
+  "mapped_training_examples": 32760,
+  "max_dd": 0.08925052672257539,
+  "net": 0.9399287795981542,
+  "paid": 9242.393720085145,
+  "policy": "ridge-15bp-etf-v63-on",
+  "raw": {
+    "china.csv": "eec2d6f4f84e2466a9c237e18913ae7ef5aee21b8cd6869cd59ee0023eb8dbd9",
+    "index.csv": "495a54b94822a2a055576926019536f4f27be94876e687ed352a1721cc6840ca",
+    "us.csv": "16d5e0febd61a22e2d2ea7aeb16a1040201264ca76d51d18286e521f5be8d62b",
+    "world.csv": "e6c149ad3ee79b68522126ac5bb1a2174ad7e5dbf54927918884683ff85b0043"
+  }
+}
