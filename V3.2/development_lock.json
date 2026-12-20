@@ -1,0 +1,32 @@
+{
+  "through": "2023-12-29",
+  "primary": "direct",
+  "baseline": "v31_close",
+  "first_round": [
+    "blend",
+    "protect",
+    "expand",
+    "agree",
+    "direct",
+    "two_levels"
+  ],
+  "additional_development": [
+    "overlay",
+    "relative",
+    "relative_overlay"
+  ],
+  "chosen_by": "2021-23 annual stress returns and maximum closing drawdowns",
+  "promotion": "both net and 5bp stressed return higher, neither maximum drawdown larger",
+  "inputs": {
+    "data/development/china.csv": "9feb08011f377b7342256b2b5557571066b5def80aa7c8c0e9b11adf942a286c",
+    "data/development/index.csv": "56613e50c94341044ad34a30994a576f8649c62d7d52148b93acb49b5b655382",
+    "data/development/us.csv": "794921049d4944c1b5c80a82b0aeb49dffc730da79d8d08bfd25dcdf9fca741f"
+  },
+  "source": {
+    "model.py": "5a7d07374b8bb540ee1a463dfe961f491f23971387711516a78c0fbdf121a950",
+    "walk.py": "d4db00f51782710a2a2e46afa9f9869cab1c1dca7283a680ad2e075be94228e2",
+    "evaluate.py": "c4f5fd102aa88c3675903218047dd533ab012bc87ab60d759f2b0342259fa8b1",
+    "strategy.py": "b553a7d6e4f352e7c7439a330f5f1495e047c11c25520b909fd41704b0e7857f",
+    "run.py": "6d72d6222d6d756de7fee945f5f4a118eba56be71c58a16c20f2eb522dddde4c"
+  }
+}

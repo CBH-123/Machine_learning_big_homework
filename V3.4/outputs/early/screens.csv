@@ -1,0 +1,8 @@
+﻿first_target,last_input,omit,indicators
+2020-01-02,2019-12-31,full,LQD.day-|EWQ.body+|EWU.body+
+2021-01-04,2020-12-31,full,INTC.day+|YINN.gap+|SHY.day-
+2022-01-04,2021-12-31,full,INTC.day+|YINN.gap+|SHY.day-
+2022-01-04,2021-12-31,2018,INTC.day+|MU.gap+|XLV.body+
+2022-01-04,2021-12-31,2019,INTC.day+|YINN.gap+|FXI.gap+
+2022-01-04,2021-12-31,2020,INTC.day+|EWW.body+|IEF.gap-
+2022-01-04,2021-12-31,2021,INTC.day+|YINN.gap+|SHY.day-

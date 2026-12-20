@@ -1,0 +1,114 @@
+{
+  "year23": {
+    "year": {
+      "observed": 0.10359518780815913,
+      "runs": 10000,
+      "eligible": 36,
+      "changes": 17,
+      "net_quantiles": [
+        0.03364363953013145,
+        0.07099282295617226,
+        0.10944195427153378
+      ],
+      "fraction_at_least": 0.0463,
+      "median_dd": 0.10284432375154695
+    },
+    "year_and_control": {
+      "observed": 0.10359518780815913,
+      "runs": 10000,
+      "eligible": 36,
+      "changes": 17,
+      "net_quantiles": [
+        0.0433476072691366,
+        0.07722419973909789,
+        0.11055500576227562
+      ],
+      "fraction_at_least": 0.0595,
+      "median_dd": 0.09760699882883361
+    }
+  },
+  "year24": {
+    "year": {
+      "observed": 0.6425865219297098,
+      "runs": 10000,
+      "eligible": 41,
+      "changes": 14,
+      "net_quantiles": [
+        0.45686208416816904,
+        0.5333134551079827,
+        0.619002144867201
+      ],
+      "fraction_at_least": 0.0059,
+      "median_dd": 0.09971380339752867
+    },
+    "year_and_control": {
+      "observed": 0.6425865219297098,
+      "runs": 10000,
+      "eligible": 41,
+      "changes": 14,
+      "net_quantiles": [
+        0.5412641190233507,
+        0.5929348564239497,
+        0.6469857802238479
+      ],
+      "fraction_at_least": 0.0334,
+      "median_dd": 0.09971380339752867
+    }
+  },
+  "year25": {
+    "year": {
+      "observed": 0.35434089738407226,
+      "runs": 10000,
+      "eligible": 39,
+      "changes": 13,
+      "net_quantiles": [
+        0.29824373012147837,
+        0.3540215472213206,
+        0.4141989221054861
+      ],
+      "fraction_at_least": 0.4961,
+      "median_dd": 0.1190702504961283
+    },
+    "year_and_control": {
+      "observed": 0.35434089738407226,
+      "runs": 10000,
+      "eligible": 39,
+      "changes": 13,
+      "net_quantiles": [
+        0.33257530721812545,
+        0.3650818747071203,
+        0.4043569990965787
+      ],
+      "fraction_at_least": 0.7193,
+      "median_dd": 0.12214502202949018
+    }
+  },
+  "comparable": {
+    "year": {
+      "observed": 1.4521681443692538,
+      "runs": 10000,
+      "eligible": 116,
+      "changes": 44,
+      "net_quantiles": [
+        1.0572093529972026,
+        1.2208684609663782,
+        1.4004054297390776
+      ],
+      "fraction_at_least": 0.0063,
+      "median_dd": 0.13707159906889255
+    },
+    "year_and_control": {
+      "observed": 1.4521681443692538,
+      "runs": 10000,
+      "eligible": 116,
+      "changes": 44,
+      "net_quantiles": [
+        1.2192764495409205,
+        1.3405736123340575,
+        1.466716320248536
+      ],
+      "fraction_at_least": 0.0404,
+      "median_dd": 0.12491090996131327
+    }
+  }
+}

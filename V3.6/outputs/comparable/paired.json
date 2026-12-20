@@ -1,0 +1,35 @@
+{
+  "v3": {
+    "mean_log_gain_bp": 1.606235013683056,
+    "interval_bp": [
+      0.14701966754589232,
+      3.124002022070622
+    ],
+    "relative_gain": 0.11326428720191756,
+    "relative_ex_best_day": 0.08933897204607086,
+    "relative_ex_best_three": 0.046273275333388375,
+    "changed_targets": 44
+  },
+  "control": {
+    "mean_log_gain_bp": 0.55463195298633,
+    "interval_bp": [
+      -0.15678242341492454,
+      1.4240030135467028
+    ],
+    "relative_gain": 0.037744299144829525,
+    "relative_ex_best_day": 0.017087220964854804,
+    "relative_ex_best_three": 0.0026222967550657414,
+    "changed_targets": 17
+  },
+  "always": {
+    "mean_log_gain_bp": 1.329669610956849,
+    "interval_bp": [
+      -0.4594027191056539,
+      3.2410933471598606
+    ],
+    "relative_gain": 0.09288602879606025,
+    "relative_ex_best_day": 0.07585720009358354,
+    "relative_ex_best_three": 0.053168975485908605,
+    "changed_targets": 72
+  }
+}

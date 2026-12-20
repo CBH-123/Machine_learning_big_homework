@@ -1,0 +1,23 @@
+{
+  "through": "2022-12-30",
+  "code": {
+    "model.py": "b45c7e3d76225c5a476eeccafb101c97b88012b08db9fa734e609c03d4a43c77",
+    "world.py": "d6955b4ddd71baeb7e8803ccc82ce89c8d5fd553e946d5004f6df56900d12372",
+    "walk.py": "09cebb7a91d66c2afda0e87788b5ed913a9bef82833f5e3379dc7a0e104de18c",
+    "policy.py": "f95bb34fd5f08b877cffffd32f182fe4274a6c714b1a23e968d0167960d5feb0",
+    "evaluate.py": "8bcda30eb2e2a71ec1845875adefcea15a3a7e45f45d4e59be127e5c9a584180",
+    "pressure.py": "e4c11801965628bb054a10bce19cfde31f56a90ed290ea896ac88fa3b8e391bf",
+    "adaptive.py": "9c000cf904ceade46e02361eb7fc49813acb5f13cb439dddb5ea3842727baf1d",
+    "tcn_core.py": "3efa65a4d44cbfa3d62f7dc647e1101b99e936dbfe12b1c5379312f00ffe81ae",
+    "rebuild_tcn.py": "6246823e1cd1b844a151e5b093131a261a62c0ff8d65d20c0905fe02a22595aa"
+  },
+  "inputs": [
+    "28d4ea5a22fd203dfb9b2e456830bad58824622ad40443f9449bc286ccbcb757  data/early/china.csv",
+    "7003f1940f8b184dc6e5f6fa7dec622579931f33986f263574c7aa72ae68fe6c  data/early/index.csv",
+    "1f7f6f967ff7911eea622344dd5fcdf558eb59af525c4e357ad3df27eb2dbf47  data/early/tcn.csv",
+    "8c4f0aece2b71c169db6b58e68d845b939e97d48b9de872a4d3c64a9f3dbe4e1  data/early/us.csv",
+    "522dffa18c3d786cc68920075902f030e9406415fdc320494d874759947aa81b  data/early/world.csv"
+  ],
+  "admission": "For each of four proposals and three preceding years, at least 12 changes, 2 winning years with 5bp extra slip, positive log return increment excluding best day. Each eligible signal has 25% weight.",
+  "research": "Exploratory checks of carry vs first entry, international and ETF factors, six model groups and weighted average on 2020-22. Check resulting algorithm on 2023 and 2024 before final historical review."
+}

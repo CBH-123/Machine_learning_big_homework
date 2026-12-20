@@ -1,0 +1,7 @@
+﻿first_target,last_input,omit,indicators
+2023-01-03,2022-12-30,full,INTC.day+|YINN.gap+|FXI.gap+
+2023-01-03,2022-12-30,2018,INTC.day+|FXI.gap+|YINN.gap+
+2023-01-03,2022-12-30,2019,INTC.day+|YINN.gap+|FXI.gap+
+2023-01-03,2022-12-30,2020,FXY.gap-|EWZ.day+|INTC.day+
+2023-01-03,2022-12-30,2021,EWH.gap+|EWZ.gap+|SHY.gap-
+2023-01-03,2022-12-30,2022,INTC.day+|XLP.day+|XLV.day+

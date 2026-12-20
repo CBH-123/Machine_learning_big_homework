@@ -1,0 +1,14 @@
+{
+  "review_differences": {
+    "net": -0.026955121546318628,
+    "stress_net": -0.024403691747975742,
+    "high_slip_net": -0.022035838519840922,
+    "dd": 0.0,
+    "stress_dd": 0.0
+  },
+  "review_passed": false,
+  "still_ahead_without_best_day": false,
+  "review_changes": 1,
+  "historical_candidate": "v3",
+  "caveat": "The review period was known in past studies. No independent proof of generalization."
+}

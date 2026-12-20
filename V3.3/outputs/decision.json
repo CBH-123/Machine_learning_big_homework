@@ -1,0 +1,12 @@
+{
+  "candidate": "stable_carry_sector",
+  "review_passed": false,
+  "review_differences": {
+    "net": -0.010902563961207257,
+    "dd": -0.009910641843699719,
+    "stress_net": -0.010993951111872846,
+    "stress_dd": -0.003884752527821167,
+    "high_slip_net": -0.011050197045443966
+  },
+  "recommended": "v3"
+}

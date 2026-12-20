@@ -1,0 +1,19 @@
+{
+  "checks": {
+    "annual_wins": true,
+    "full_cost_and_dd": true,
+    "last_cost_and_dd": false,
+    "still_ahead_after_three": true,
+    "comparable_increment": true,
+    "comparable_filtered": true,
+    "year25_increment": false,
+    "year25_filtered": false
+  },
+  "historical_candidate": "v3",
+  "paired_interval_bp": [
+    0.14701966754589232,
+    3.124002022070622
+  ],
+  "note": "逐年前推属于历史验证。先前研究已使用过这些年份，不能由此证明未来泛化。",
+  "positive_lower_bound": true
+}

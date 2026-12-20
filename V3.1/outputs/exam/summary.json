@@ -1,0 +1,151 @@
+{
+  "first": "2025-10-10",
+  "last": "2026-10-23",
+  "capital": 100000.0,
+  "fee_per_side": 0.0005,
+  "prediction": {
+    "close": {
+      "n": 252,
+      "hits": 134,
+      "accuracy": 0.5317460317460317,
+      "accuracy_ci95": [
+        0.4801587301587302,
+        0.5793650793650794
+      ],
+      "mae": 58.328381414439605,
+      "naive_mae": 58.60087301587299,
+      "mae_difference_ci95": [
+        -0.9236068734217494,
+        0.4361449739015365
+      ],
+      "rmse": 77.16251378506242,
+      "naive_rmse": 77.28746428570601,
+      "return_mae_bp": 168.1171899159701,
+      "zero_mae_bp": 168.9737057215377
+    },
+    "next_open": {
+      "n": 251,
+      "hits": 125,
+      "accuracy": 0.49800796812749004,
+      "accuracy_ci95": [
+        0.43824701195219123,
+        0.5577689243027888
+      ],
+      "mae": 57.14964958928508,
+      "naive_mae": 57.00844621513942,
+      "mae_difference_ci95": [
+        -0.6458808560996219,
+        0.953905904110307
+      ],
+      "rmse": 74.68144009146302,
+      "naive_rmse": 74.70803477378423,
+      "return_mae_bp": 164.968904867602,
+      "zero_mae_bp": 164.47069567888224
+    },
+    "close_proxy_for_next_open": {
+      "n": 251,
+      "hits": 120,
+      "accuracy": 0.47808764940239046,
+      "accuracy_ci95": [
+        0.42231075697211157,
+        0.5298804780876494
+      ],
+      "mae": 57.2662814153297,
+      "naive_mae": 57.00844621513942,
+      "mae_difference_ci95": [
+        -0.4582879128273728,
+        1.0927872396697238
+      ],
+      "rmse": 74.97406541503074,
+      "naive_rmse": 74.70803477378423,
+      "return_mae_bp": 165.21259876314954,
+      "zero_mae_bp": 164.47069567888224
+    }
+  },
+  "strategies": {
+    "close": {
+      "days": 252,
+      "final_equity": 189394.8925594463,
+      "net_return": 0.893948925594463,
+      "max_drawdown": 0.07493938116982246,
+      "order_count": 158,
+      "fees": 8905.879486314752,
+      "held_days": 115,
+      "longest_flat": 7,
+      "half_targets": 30,
+      "avg_open_weight": 0.39684209127081654,
+      "changed_targets_vs_close": 0,
+      "slip_5bp": {
+        "net_return": 0.7738506146438198,
+        "max_drawdown": 0.07493938116982257
+      },
+      "slip_10bp": {
+        "net_return": 0.6613678583332201,
+        "max_drawdown": 0.07493938116982257
+      }
+    },
+    "size_open": {
+      "days": 252,
+      "final_equity": 179461.27413865604,
+      "net_return": 0.7946127413865605,
+      "max_drawdown": 0.07493938116982257,
+      "order_count": 164,
+      "fees": 8486.45856888272,
+      "held_days": 115,
+      "longest_flat": 7,
+      "half_targets": 35,
+      "avg_open_weight": 0.3869047619047619,
+      "changed_targets_vs_close": 11,
+      "slip_5bp": {
+        "net_return": 0.6824753694660572,
+        "max_drawdown": 0.07493938116982246
+      },
+      "slip_10bp": {
+        "net_return": 0.5773448874294018,
+        "max_drawdown": 0.07493938116982257
+      }
+    },
+    "open": {
+      "days": 252,
+      "final_equity": 182558.0532440078,
+      "net_return": 0.825580532440078,
+      "max_drawdown": 0.051456818871934984,
+      "order_count": 167,
+      "fees": 8791.55778284022,
+      "held_days": 111,
+      "longest_flat": 7,
+      "half_targets": 35,
+      "avg_open_weight": 0.37103174603174605,
+      "changed_targets_vs_close": 17,
+      "slip_5bp": {
+        "net_return": 0.7089427831792579,
+        "max_drawdown": 0.053825097021184876
+      },
+      "slip_10bp": {
+        "net_return": 0.5997570319047261,
+        "max_drawdown": 0.05618722739096749
+      }
+    },
+    "hold": {
+      "days": 252,
+      "final_equity": 83004.19263446414,
+      "net_return": -0.16995807365535864,
+      "max_drawdown": 0.41058877078858824,
+      "order_count": 2,
+      "fees": 91.49787023985824,
+      "held_days": 252,
+      "longest_flat": 0,
+      "half_targets": 0,
+      "avg_open_weight": 1.0,
+      "changed_targets_vs_close": 166,
+      "slip_5bp": {
+        "net_return": -0.17078770076814676,
+        "max_drawdown": 0.41058877078858824
+      },
+      "slip_10bp": {
+        "net_return": -0.17161649908262044,
+        "max_drawdown": 0.41058877078858824
+      }
+    }
+  }
+}

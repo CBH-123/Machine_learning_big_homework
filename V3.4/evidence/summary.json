@@ -1,0 +1,23 @@
+{
+  "development_run": {
+    "count": 15,
+    "positive": 10,
+    "saved_round_trips": 5,
+    "relative_gain": 0.13750154786717778,
+    "ex_best_three_episodes": 0.020419149005801666
+  },
+  "year25": {
+    "count": 1,
+    "positive": 0,
+    "saved_round_trips": 1,
+    "relative_gain": -0.02032001384054098,
+    "ex_best_three_episodes": null
+  },
+  "comparable": {
+    "count": 16,
+    "positive": 10,
+    "saved_round_trips": 6,
+    "relative_gain": 0.11438750067087995,
+    "ex_best_three_episodes": -0.0003157822251492707
+  }
+}

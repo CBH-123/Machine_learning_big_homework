@@ -1,0 +1,46 @@
+{
+  "baseline": "v3",
+  "development_end": "2024-12-31",
+  "winner": "stable_carry_sector",
+  "candidates": [
+    [
+      "relax",
+      "extra_blend",
+      "extra_open",
+      "cut_open",
+      "cut_close",
+      "cut_gate"
+    ],
+    [
+      "carry",
+      "gate_entry",
+      "warn",
+      "single_open",
+      "sector",
+      "single_both",
+      "single_close"
+    ],
+    [
+      "carry_sector",
+      "stable_carry_sector"
+    ]
+  ],
+  "source": {
+    "model.py": "d0f95c24871f06b19ab84ef2a71080061fcce5af943f46aaf295c7ba48b0cea6",
+    "walk.py": "b699714082c15f88acd4fd4736823d55cd0c004b3ac77031fb25e501bf7fbb3f",
+    "world.py": "1b997ce4bf3035ee215d3a05e9bee6f3dab71eccf53cefc8c763046e03d8d045",
+    "policy.py": "574324f906ca3531215f60105f567860cef507aa64cf6b0d72f18842be01f501",
+    "evaluate.py": "7446b889d44065f7d051151d50192710cf4d171b2d4e938fa243dafd4bd918d9",
+    "run.py": "6faa5b8f6ece8c545a158c8ffbe7cf1efccb1fd7c5bcc023a981f48036208805",
+    "tcn_core.py": "3efa65a4d44cbfa3d62f7dc647e1101b99e936dbfe12b1c5379312f00ffe81ae",
+    "rebuild_tcn.py": "6246823e1cd1b844a151e5b093131a261a62c0ff8d65d20c0905fe02a22595aa"
+  },
+  "promotion": "higher net at 0/5/10bp extra slippage, no higher drawdown at 0/5bp",
+  "inputs": [
+    "4e51ed611c74adf4cd253ad74a74b6fb267fce9ebe7bb0fd4f430c67aa18ded3  data/development/china.csv",
+    "d78663b1f077cef1c0519b1d2b4cfe3b76164eccffc847dd513b6a507be890e0  data/development/index.csv",
+    "097e46b84f5564bf7dc33bc2b8a9e6c92ad371c259bfeac9db870b36467687a5  data/development/tcn.csv",
+    "187cce7e985cb2f45781fcb406b19e812701aecc849615f1db7f0f52a7c9ce6e  data/development/us.csv",
+    "5065a84ecf294fdc1d1db8372a78f62ce0960160477ed5a14a94d4b0ea7c02ab  data/development/world.csv"
+  ]
+}

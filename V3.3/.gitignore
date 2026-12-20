@@ -1,0 +1,7 @@
+# 复现输出使用独立目录，禁止误提交临时文件。
+.cache/
+.venv/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/

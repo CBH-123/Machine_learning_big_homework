@@ -1,0 +1,52 @@
+{
+  "created_utc": "2026-12-19T14:17:46.962091+00:00",
+  "protocol": {
+    "version": "V3.7",
+    "rule": "stable",
+    "training_through": "2025-10-09",
+    "first": "2025-10-10",
+    "last": "2026-10-23",
+    "sessions": 252,
+    "source": {
+      "model.py": "f79f59295a0997016d6cca8b31b846ecf98bd327808060a53f2cce2ee369352d",
+      "walk.py": "556db515edb96f6c2fecefbb83f85447f7e4f7d8d14fb06d32127931df7939cd",
+      "world.py": "d6955b4ddd71baeb7e8803ccc82ce89c8d5fd553e946d5004f6df56900d12372",
+      "policy.py": "5eba2854bc85a0904b24bf3d264921646250fa8dae272d964ed25b6418bd9ebb",
+      "increment.py": "d8c1baf7eb65748ff7ca5911195a9567d81fc334188d54b534ed34322288b3d3",
+      "evaluate.py": "8bcda30eb2e2a71ec1845875adefcea15a3a7e45f45d4e59be127e5c9a584180",
+      "sizing.py": "063891cb42bc318c213deaba27ceae78f7c80aed71bd6018fd750d71ba7d7c40",
+      "ledger.py": "ce696f1123b93521c34996d10f5e572ec4b2e687399ecb8ef5a804968193759d",
+      "trial.py": "12a6b2f4b1dad26cad3778a193da4b637f6f994a5c6df4498c25a26e00457178",
+      "inputs.sha256": "fd674e3f3586d67d328f639fa52caecbea5f5c1fc0355f3df1887883b014853d",
+      "rebuild_tcn.py": "446b961894806fa5bf9d737e7be5683f9a75e2f2085c4d6eb8743b37d82c0603",
+      "tcn_core.py": "3efa65a4d44cbfa3d62f7dc647e1101b99e936dbfe12b1c5379312f00ffe81ae",
+      "tcn_train.py": "6246823e1cd1b844a151e5b093131a261a62c0ff8d65d20c0905fe02a22595aa"
+    },
+    "snapshot": "83fbe82a1d149171f8674254a25b68f3b8caa2788d104006379b32351a7e5d03",
+    "v37_lock": "ece8f04ade1816312f3e34032b323761275fdd75f7ffa39431f55b8fb5a201f1",
+    "history_files": 91,
+    "forecast_time": "09:00 Asia/Shanghai",
+    "fee_per_side": 0.0005,
+    "capital": 100000.0,
+    "slippage": 0.0,
+    "initial_weight": 0.0,
+    "initial_fit_session": 1,
+    "step": 20,
+    "window": 1260,
+    "refit": "首日只用考核前历史。此后每 20 日只按已公布的历史样本重估权重，不选模型、不改特征或超参数。",
+    "risk": {
+      "first_target": "2025-01-02",
+      "last_input": "2024-12-31",
+      "omit": "full",
+      "indicators": "YINN.gap+|FXI.gap+|GXC.gap+"
+    },
+    "exam_files": {
+      "index": "495a54b94822a2a055576926019536f4f27be94876e687ed352a1721cc6840ca",
+      "china": "eec2d6f4f84e2466a9c237e18913ae7ef5aee21b8cd6869cd59ee0023eb8dbd9",
+      "us": "16d5e0febd61a22e2d2ea7aeb16a1040201264ca76d51d18286e521f5be8d62b",
+      "world": "e6c149ad3ee79b68522126ac5bb1a2174ad7e5dbf54927918884683ff85b0043"
+    },
+    "runner": "1a31dba67c1c7d976cd9cbcbdfadd45e7ec2047bcd63d24588bc5113e03ba4ed",
+    "ledger_checker": "586587fcb8f0febd18e1a78065d1223a7bb15d8b6a8037e735c9c85b933efaca"
+  }
+}

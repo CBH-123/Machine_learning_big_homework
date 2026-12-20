@@ -1,0 +1,158 @@
+{
+  "year23": {
+    "difference": {
+      "net": -0.005093108464000462,
+      "dd": 0.0023086028136743986,
+      "stress_net": -0.0008212612254403506,
+      "stress_dd": 0.0005117275810401223,
+      "high_slip_net": 0.003053669371810508,
+      "orders": 6
+    },
+    "concentration": {
+      "changes": 15,
+      "positive": 7,
+      "excluded_1": [
+        "2023-11-16"
+      ],
+      "net_gap_without_1": -0.016481627857064973,
+      "excluded_3": [
+        "2023-11-16",
+        "2023-08-23",
+        "2023-11-27"
+      ],
+      "net_gap_without_3": -0.028312625239837574,
+      "count_screen": 13,
+      "net_without_screen": 0.060918087229336004,
+      "count_extra": 2,
+      "net_without_extra": 0.05610838650746408
+    },
+    "paired": {
+      "mean_log_gain_bp": -0.1988254470937769,
+      "interval_bp": [
+        -1.6334681945769696,
+        1.3388630250008282
+      ],
+      "relative_gain": -0.0048000187320994215,
+      "relative_ex_best_day": -0.01524647498609678,
+      "relative_ex_best_three": -0.026973908297378772,
+      "changed_targets": 15
+    }
+  },
+  "year24": {
+    "difference": {
+      "net": 0.05643787523186328,
+      "dd": -0.010084992777925628,
+      "stress_net": 0.05510214395105173,
+      "stress_dd": -0.006358328670536761,
+      "high_slip_net": 0.05370998997124987,
+      "orders": 13
+    },
+    "concentration": {
+      "changes": 15,
+      "positive": 7,
+      "excluded_1": [
+        "2024-10-15"
+      ],
+      "net_gap_without_1": 0.016847915543738434,
+      "excluded_3": [
+        "2024-10-15",
+        "2024-06-07",
+        "2024-12-04"
+      ],
+      "net_gap_without_3": -0.013897555805104433,
+      "count_screen": 11,
+      "net_without_screen": 0.565873316782151,
+      "count_extra": 4,
+      "net_without_extra": 0.6241758548600296
+    },
+    "paired": {
+      "mean_log_gain_bp": 1.4623044162149619,
+      "interval_bp": [
+        -0.5939706447439577,
+        4.013329347769188
+      ],
+      "relative_gain": 0.036021365684686626,
+      "relative_ex_best_day": 0.022609685661211906,
+      "relative_ex_best_three": 0.0016737202157621279,
+      "changed_targets": 15
+    }
+  },
+  "year25": {
+    "difference": {
+      "net": -0.07197990492628059,
+      "dd": -0.004984946384406608,
+      "stress_net": -0.06192185464598321,
+      "stress_dd": -0.004729047401637154,
+      "high_slip_net": -0.0526394982299101,
+      "orders": 19
+    },
+    "concentration": {
+      "changes": 28,
+      "positive": 14,
+      "excluded_1": [
+        "2025-02-18"
+      ],
+      "net_gap_without_1": -0.08581566418253539,
+      "excluded_3": [
+        "2025-02-18",
+        "2025-09-26",
+        "2025-05-07"
+      ],
+      "net_gap_without_3": -0.10616264207035853,
+      "count_screen": 24,
+      "net_without_screen": 0.32946129932863744,
+      "count_extra": 4,
+      "net_without_extra": 0.2517852638720546
+    },
+    "paired": {
+      "mean_log_gain_bp": -3.0320360324689033,
+      "interval_bp": [
+        -7.764144323987854,
+        0.5730556427282418
+      ],
+      "relative_gain": -0.054261772176744695,
+      "relative_ex_best_day": -0.06498006222060176,
+      "relative_ex_best_three": -0.08052379281656644,
+      "changed_targets": 28
+    }
+  },
+  "comparable": {
+    "difference": {
+      "net": -0.05484255607555344,
+      "dd": -0.009789751007181935,
+      "stress_net": -0.026404025284968657,
+      "stress_dd": -0.010369731341988042,
+      "high_slip_net": -0.005194841919921256,
+      "orders": 38
+    },
+    "concentration": {
+      "changes": 58,
+      "positive": 28,
+      "excluded_1": [
+        "2024-10-15"
+      ],
+      "net_gap_without_1": -0.10722766494823643,
+      "excluded_3": [
+        "2024-10-15",
+        "2024-06-07",
+        "2025-02-18"
+      ],
+      "net_gap_without_3": -0.15669698712403335,
+      "count_screen": 48,
+      "net_without_screen": 1.205963776943221,
+      "count_extra": 10,
+      "net_without_extra": 1.1446457987807745
+    },
+    "paired": {
+      "mean_log_gain_bp": -0.377444190788876,
+      "interval_bp": [
+        -2.0710757520970997,
+        1.1300840394202691
+      ],
+      "relative_gain": -0.02489807203391673,
+      "relative_ex_best_day": -0.037521127389065295,
+      "relative_ex_best_three": -0.05946202733258477,
+      "changed_targets": 58
+    }
+  }
+}

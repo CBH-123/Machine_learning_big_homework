@@ -1,0 +1,80 @@
+{
+  "year23": {
+    "difference": {
+      "net": -0.05810717698399692,
+      "dd": 0.016334792194431458,
+      "stress_net": -0.05617351107213353,
+      "stress_dd": 0.027750105091194355,
+      "high_slip_net": -0.054287573125016975,
+      "orders": 19
+    },
+    "concentration": {
+      "changes": 20,
+      "positive": 9,
+      "excluded_1": [
+        "2023-04-24"
+      ],
+      "net_gap_without_1": -0.06557026701938606,
+      "excluded_3": [
+        "2023-04-24",
+        "2023-04-03",
+        "2023-10-23"
+      ],
+      "net_gap_without_3": -0.07786424399800784,
+      "count_lighten": 9,
+      "net_without_lighten": 0.04538667035445898,
+      "count_participate": 11,
+      "net_without_participate": 0.017990190098929215
+    },
+    "paired": {
+      "mean_log_gain_bp": -2.3272698251970647,
+      "interval_bp": [
+        -5.459211845291831,
+        0.3895540567050654
+      ],
+      "relative_gain": -0.05476332184246043,
+      "relative_ex_best_day": -0.0628203532886926,
+      "relative_ex_best_three": -0.07665903831730922,
+      "changed_targets": 20
+    }
+  },
+  "year24": {
+    "difference": {
+      "net": -0.08266302185502661,
+      "dd": -0.002596601615017957,
+      "stress_net": -0.07672794360375046,
+      "stress_dd": -0.002008843500725388,
+      "high_slip_net": -0.07121351746950166,
+      "orders": 17
+    },
+    "concentration": {
+      "changes": 22,
+      "positive": 10,
+      "excluded_1": [
+        "2024-03-27"
+      ],
+      "net_gap_without_1": -0.09283720374057758,
+      "excluded_3": [
+        "2024-03-27",
+        "2024-12-02",
+        "2024-10-17"
+      ],
+      "net_gap_without_3": -0.10464981826502906,
+      "count_lighten": 16,
+      "net_without_lighten": 0.5380649505442558,
+      "count_participate": 6,
+      "net_without_participate": 0.5118424570930102
+    },
+    "paired": {
+      "mean_log_gain_bp": -2.2397633992583947,
+      "interval_bp": [
+        -5.101097726151388,
+        -0.07540838912582401
+      ],
+      "relative_gain": -0.05275951524766249,
+      "relative_ex_best_day": -0.059529055247771516,
+      "relative_ex_best_three": -0.06718767149523158,
+      "changed_targets": 22
+    }
+  }
+}

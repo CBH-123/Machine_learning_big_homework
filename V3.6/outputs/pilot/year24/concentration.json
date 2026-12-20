@@ -1,0 +1,18 @@
+{
+  "changes": 22,
+  "positive": 10,
+  "excluded_1": [
+    "2024-03-27"
+  ],
+  "net_gap_without_1": -0.09283720374057758,
+  "excluded_3": [
+    "2024-03-27",
+    "2024-12-02",
+    "2024-10-17"
+  ],
+  "net_gap_without_3": -0.10464981826502906,
+  "count_lighten": 16,
+  "net_without_lighten": 0.5380649505442558,
+  "count_participate": 6,
+  "net_without_participate": 0.5118424570930102
+}

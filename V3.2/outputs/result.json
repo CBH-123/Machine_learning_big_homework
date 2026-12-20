@@ -1,0 +1,9 @@
+{
+  "nominated": "direct",
+  "passed": false,
+  "default": "v31_close",
+  "first": "2024-01-02",
+  "last": "2025-10-09",
+  "days": 426,
+  "changes_vs_baseline": 172
+}

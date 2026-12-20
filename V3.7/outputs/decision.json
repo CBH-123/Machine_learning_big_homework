@@ -1,0 +1,28 @@
+{
+  "candidate": "stable",
+  "checks": {
+    "v3": {
+      "annual": true,
+      "all_costs": true,
+      "last_costs": true,
+      "all_risk": true,
+      "last_risk": false,
+      "ex_three": true,
+      "last_ex_one": true
+    },
+    "v36": {
+      "annual": true,
+      "all_costs": true,
+      "last_costs": true,
+      "all_risk": true,
+      "last_risk": false,
+      "ex_three": true,
+      "last_ex_one": true
+    },
+    "timing": {
+      "all": true,
+      "last": true
+    }
+  },
+  "pass_all": false
+}

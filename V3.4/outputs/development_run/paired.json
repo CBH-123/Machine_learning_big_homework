@@ -1,0 +1,11 @@
+{
+  "mean_log_gain_bp": 2.661864310008211,
+  "interval_bp": [
+    0.3229270772766332,
+    5.49590309171699
+  ],
+  "relative_gain": 0.1375015478671786,
+  "relative_ex_best_day": 0.09282456060549144,
+  "relative_ex_best_three": 0.03078361242318852,
+  "changed_targets": 15
+}
