@@ -4,3 +4,4 @@ data/*.txt binary
 requirements.txt text eol=lf
 *.csv text eol=crlf
 *.docx binary
+maintenance/*.sha256 text eol=lf
